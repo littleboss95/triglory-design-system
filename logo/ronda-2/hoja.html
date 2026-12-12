@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es" data-theme="claro" data-accent="pervinca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triglory | Segunda Ronda de Logos</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<script>
+/* ?v=<fondo>-<color> (claro | oscuro y lima | azul | violeta | pervinca | pera), ?solo=<territorio> para ver uno
+   y ?tinta=viva para la medalla en el color tal cual */
+(function () {
+  var p = new URLSearchParams(location.search), r = document.documentElement, v = String(p.get("v") || "").split("-");
+  if ({ claro: 1, oscuro: 1 }[v[0]] === 1) r.setAttribute("data-theme", v[0]);
+  if ({ lima: 1, azul: 1, violeta: 1, pervinca: 1, pera: 1 }[v[1]] === 1) r.setAttribute("data-accent", v[1]);
+  if (p.get("tinta") === "viva") r.setAttribute("data-logo-tinta", "viva");
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@500..900&family=Libre+Franklin:wght@400..800&family=Sofia+Sans+Semi+Condensed:ital,wght@1,700&display=swap">
+<link rel="stylesheet" href="../../css/triglory.css">
+<link rel="stylesheet" href="hoja.css">
+</head>
+<body>
+<header class="cab">
+  <div class="wrap">
+    <strong class="r2-titulo">Segunda ronda de logos</strong>
+    <nav class="nav" aria-label="Territorios" id="r2-nav"></nav>
+  </div>
+</header>
+<main class="wrap" id="r2"></main>
+
+<script src="util.js"></script>
+<script src="base.js"></script>
+<script src="soles.js"></script>
+<script src="desplazadas.js"></script>
+<script src="eclipses.js"></script>
+<script src="tres.js"></script>
+<script src="hoja.js"></script>
+</body>
+</html>

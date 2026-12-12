@@ -1,0 +1,28 @@
+/* Triglory · segunda ronda de logos: la hoja de pruebas. No forma parte del sistema. */
+
+.r2-titulo { font-family: var(--f-display); font-weight: 800; font-size: var(--t-md); }
+.r2-grupo { padding-block: 2.5rem 1rem; }
+.r2-grupo > h2 { padding-bottom: 0.7rem; margin-bottom: 1.25rem; border-bottom: 2px solid var(--ink); font-size: var(--t-lg); }
+.r2-grupo > h2 small { font-family: var(--f-body); font-weight: 400; font-size: var(--t-sm); letter-spacing: 0; color: var(--muted); margin-left: 0.6em; }
+.r2-lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.75rem, 1.6vw, 1.25rem); }
+
+/* Una variante: la medalla grande, el logo con el nombre, los tamaños pequeños y la versión sobre la placa */
+.r2 { display: grid; gap: 0.9rem; padding: 1.25rem; background: var(--card); border-radius: var(--r-m); color: var(--ink); }
+.r2-grande { display: grid; place-items: center; padding-block: 0.5rem; }
+.r2-grande svg { width: min(100%, 190px); height: auto; overflow: visible; }
+.r2-usos { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; }
+.r2-marca { display: inline-flex; align-items: center; gap: 0.5rem; min-width: 0; }
+.r2-marca svg { flex: 0 0 auto; width: 42px; height: 42px; overflow: visible; }
+.r2-marca b { font-family: var(--f-marca); font-style: italic; font-weight: var(--marca-peso); font-size: 34px; line-height: 1; letter-spacing: -0.01em; text-transform: none; }
+.r2-chicos { display: inline-flex; align-items: center; gap: 0.6rem; }
+.r2-chicos svg { overflow: visible; }
+.r2-placa { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.7rem 0.9rem; background: var(--plate-bg); color: var(--plate-ink); border-radius: var(--r-s); --logo-color: var(--band-accent-ink); }
+.r2-placa .r2-marca svg { width: 34px; height: 34px; }
+.r2-placa .r2-marca b { font-size: 27px; }
+.r2 h3 { font-size: var(--t-md); }
+.r2 p { font-size: var(--t-sm); color: var(--muted); }
+.r2 code { font-family: inherit; font-size: var(--t-xs); font-weight: 600; color: var(--muted); }
+.r2-error { color: #b3261e; font-weight: 700; }
+
+@media (max-width: 1020px) { .r2-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .r2-lista { grid-template-columns: minmax(0, 1fr); } }

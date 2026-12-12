@@ -46,8 +46,8 @@
   grupo($("#ds-logos"), LOGOS, "data-logo", function () {});
   grupo($("#ds-tintas"), TINTAS, "data-logo-tinta", function () {});
   var selLetra = $("#ds-letra");
-  L.LETRAS.forEach(function (f) { var o = crea("option", "", f.familia); o.value = f.id; selLetra.appendChild(o); });
-  selLetra.value = root.getAttribute("data-logo-letra") || "besley";
+  L.LETRAS.forEach(function (f) { var o = crea("option", "", f.nombre || f.familia); o.value = f.id; selLetra.appendChild(o); });
+  selLetra.value = root.getAttribute("data-logo-letra") || L.LETRAS[0].id;
   selLetra.addEventListener("change", function () { root.setAttribute("data-logo-letra", selLetra.value); });
 
   /* ---------- Color: los tokens, con el valor que tienen ahora ---------- */
@@ -106,7 +106,7 @@
   var MEDIDAS = [
     ["--r-s", "Radio de lo que se pulsa o se rellena"], ["--r-m", "Radio de los recuadros"],
     ["--wrap", "Ancho máximo del contenido"], ["--gutter", "Margen lateral"], ["--section", "Aire arriba y abajo de cada sección"],
-    ["--measure", "Ancho máximo de un párrafo"], ["--f-display", "Titulares y números"], ["--f-body", "Todo lo demás"]
+    ["--measure", "Ancho máximo de un párrafo"], ["--f-display", "Titulares y números"], ["--f-body", "Texto"], ["--f-marca", "El nombre y las palabras clave"]
   ];
   var cuerpoMedidas = $("#ds-medidas");
   MEDIDAS.forEach(function (m) {
@@ -143,13 +143,13 @@
   midaEscala();
   window.addEventListener("resize", midaEscala);
 
-  /* ---------- Logo: las tres medallas ---------- */
+  /* ---------- Logo: las medallas (las tres de la primera ronda y las elegidas de la segunda) ---------- */
   var cajaMedallas = $("#ds-medallas");
   var NOTAS = { aro: "Un aro del color del evento y un núcleo de tinta", canto: "Un disco del color del evento y un canto de tinta", luna: "Dos lunas: la del color y la de tinta. Es la del favicon" };
   LOGOS.forEach(function (l) {
     var f = crea("figure"), pie = crea("figcaption", "", l[1]);
     f.innerHTML = M.medalla(l[0], { filas: 15 });
-    pie.appendChild(crea("small", "", NOTAS[l[0]]));
+    pie.appendChild(crea("small", "", NOTAS[l[0]] || (M.LOGOS[l[0]].nota || "").replace(/\.$/, "")));
     f.appendChild(pie);
     cajaMedallas.appendChild(f);
   });

@@ -13,6 +13,7 @@
 @media (max-width: 860px) {
   .hero-grid, .contacto-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-txt { padding-top: 0; }
+  .hero-raya { display: block; }
   .hero-lead, .contacto-txt .intro { max-width: var(--measure); }
   .nav a:not(.btn):not(.nav-cat) { display: none; }
 }
@@ -47,4 +48,5 @@
   html { scroll-behavior: auto; }
   .tinte:hover { transform: none; }
   .btn, .pick { transition: none; }
+  [data-palabras], [data-palabras] > span { transition: none; }
 }

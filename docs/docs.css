@@ -34,7 +34,7 @@ code { font-family: inherit; font-size: 0.94em; font-weight: 600; padding: 0.05e
 .ds-radio small { font-size: var(--t-xs); color: var(--muted); }
 
 /* Logo */
-.ds-medallas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.75rem, 1.6vw, 1.25rem); }
+.ds-medallas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.75rem, 1.6vw, 1.25rem); }
 .ds-medallas figure { display: grid; justify-items: center; gap: 0.9rem; margin: 0; padding: 1.75rem 1rem 1.25rem; background: var(--card); border-radius: var(--r-m); color: var(--ink); }
 .ds-medallas svg { width: min(100%, 150px); height: auto; overflow: visible; }
 .ds-medallas figcaption { font-size: var(--t-sm); font-weight: 700; text-align: center; }
@@ -65,3 +65,10 @@ code { font-family: inherit; font-size: 0.94em; font-weight: 600; padding: 0.05e
   .taller-pasos { flex-wrap: wrap; }
   .taller-pasos button { flex: 1 1 40%; }
 }
+
+/* Letra de marca */
+.ds-marca-letra { display: grid; gap: 1rem; }
+.ds-marca-nombre { font-size: var(--t-hero); line-height: 1; }
+.ds-marca-titular { font-family: var(--f-display); font-weight: 800; font-size: var(--t-xl); line-height: 1.1; letter-spacing: -0.02em; }
+.ds-marca-titular .destaca { color: var(--accent-ink); }
+.ds-marca-texto { font-size: var(--t-md); max-width: 44ch; }

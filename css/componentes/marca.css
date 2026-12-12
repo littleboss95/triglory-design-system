@@ -1,16 +1,16 @@
 /* Triglory · marca
-   El logo: una medalla en trama de líneas con los bordes difuminados y TRIGLORY al lado, en un SVG que dibuja
+   El logo: una medalla en trama de líneas con los bordes difuminados y el nombre al lado, en minúsculas y con la letra de marca, en un SVG que dibuja
    logo/logo.js dentro de .marca-tg. Hasta entonces, y sin JS, queda el nombre en texto (<b>).
    La medalla va a dos tintas: la del texto y la del evento, que es el acento como texto (--accent-ink). Con un
    color claro sobre blanco se puede elegir entre ese tono (el mismo matiz con menos luz) y el color tal cual
    (<html data-logo-tinta="viva">).
-   La altura es la del disco; las mayúsculas miden algo menos de la mitad. */
+   La altura es la del disco; el ojo de la letra mide dos quintos. */
 
 :root { --logo-color: var(--accent-ink); }
 :root:not([data-theme="oscuro"])[data-logo-tinta="viva"] { --logo-color: var(--accent); }
 
-.marca { display: inline-flex; align-items: center; gap: 0.3em; font-size: var(--t-md); line-height: 1; text-decoration: none; text-transform: uppercase; }
-.marca b { font-family: var(--f-display); font-weight: 900; letter-spacing: -0.01em; }
+.marca { display: inline-flex; align-items: center; gap: 0.3em; font-size: var(--t-md); line-height: 1; text-decoration: none; text-transform: lowercase; }
+.marca b { font-family: var(--f-marca); font-style: italic; font-weight: var(--marca-peso); font-size: 1.35em; letter-spacing: -0.01em; }
 
 .marca-tg { display: none; height: 60px; color: var(--ink); pointer-events: none; }
 /* En el menú va a dos tercios; el tamaño entero queda para el pie */

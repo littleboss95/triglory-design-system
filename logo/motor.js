@@ -2,6 +2,7 @@
    La medalla del logo es una trama de líneas: la silueta de cada tinta se desenfoca y ese tono es el grueso de
    cada línea, que por eso acaba en punta. Hay tres dibujos a prueba (aro y núcleo, canto y media luna), cada uno
    a dos tintas: `color`, la del evento, y `tinta`, la del texto.
+   A esos tres se suman los elegidos de la segunda ronda (logo/dibujos.js), que traen sus trazados ya hechos.
    Unidades: el disco mide 100 de diámetro y está centrado en (0, 0).
    No toca la página: sirve igual en el navegador (window.TrigloryMotor) y en Node (require). */
 (function (raiz, fabrica) {
@@ -22,6 +23,8 @@
       color: function (x, y) { return r2(x, y) <= 2500 && r2(x + 13, y + 13) <= 44 * 44; },
       tinta: function (x, y) { return r2(x, y) <= 2500 && r2(x + 13, y + 13) >= 52.5 * 52.5; } }
   };
+  /* Suma dibujos con los trazados ya hechos: { id: { nombre, fijo: { color, tinta }, difuso, encima } } */
+  function anade(dibujos) { Object.keys(dibujos).forEach(function (id) { LOGOS[id] = dibujos[id]; }); }
   /* Difuminado «medio»: la línea adelgaza y un desenfoque le quita el filo. Las dos medidas, en partes de fila */
   var DIFUSO = { lleno: 0.64, radio: 0.105 };
 
@@ -91,16 +94,29 @@
   var campos = {}, cache = {};
   function trazos(id, filas, lleno) {
     if (!LOGOS[id]) throw new Error("No hay ningún dibujo «" + id + "»");
+    if (LOGOS[id].fijo) return LOGOS[id].fijo;
     lleno = lleno || DIFUSO.lleno;
     var k = id + "|" + filas + "|" + lleno;
     if (cache[k]) return cache[k];
     var c = campos[id] || (campos[id] = { color: campo(LOGOS[id].color), tinta: campo(LOGOS[id].tinta) });
     return (cache[k] = { color: plancha(c.color, filas, lleno), tinta: plancha(c.tinta, filas, lleno) });
   }
-  /* El desenfoque que acompaña a esas filas: un <filter> con este id */
-  function filtro(id, filas) {
-    return '<filter id="' + id + '" filterUnits="userSpaceOnUse" x="-62" y="-62" width="124" height="124" color-interpolation-filters="sRGB">' +
-      '<feGaussianBlur stdDeviation="' + red(DIFUSO.radio * 100 / filas) + '"/></filter>';
+  /* El desenfoque que acompaña a esas filas: un <filter> con este id. `radio` lo fija a mano */
+  function filtro(id, filas, radio) {
+    return '<filter id="' + id + '" filterUnits="userSpaceOnUse" x="-64" y="-64" width="128" height="128" color-interpolation-filters="sRGB">' +
+      '<feGaussianBlur stdDeviation="' + red(radio || DIFUSO.radio * 100 / filas) + '"/></filter>';
+  }
+  /* Lo de dentro del SVG de un dibujo: el filtro, si lo lleva, y las dos tintas. Sin colores propios, las tintas
+     llevan las clases tg-c (color) y tg-t (tinta). `fid` es el id que se le da al filtro.
+     Los dibujos con trazados hechos solo se desenfocan si lo piden, y dicen qué tinta va encima */
+  var RADIO_FIJO = 0.7;
+  function pieza(id, fid, o) {
+    o = o || {};
+    var L = LOGOS[id], filas = o.filas || 15, t = trazos(id, filas, o.lleno);
+    var difuso = o.difuso !== false && (L.fijo ? !!L.difuso : true);
+    var pinta = function (clase, color, d) { return d ? "<path " + (color ? 'fill="' + color + '"' : 'class="' + clase + '"') + ' d="' + d + '"/>' : ""; };
+    var c = pinta("tg-c", o.color, t.color), k = pinta("tg-t", o.tinta, t.tinta);
+    return (difuso ? filtro(fid, filas, L.fijo ? RADIO_FIJO : 0) + '<g filter="url(#' + fid + ')">' : "<g>") + (L.encima === "color" ? k + c : c + k) + "</g>";
   }
 
   /* La medalla sola, en un SVG. Sin colores propios: las dos tintas llevan las clases tg-c (color) y tg-t (tinta),
@@ -108,12 +124,9 @@
   var cuenta = 0;
   function medalla(id, o) {
     o = o || {};
-    var filas = o.filas || 15, t = trazos(id, filas, o.lleno), fid = "tg-med" + (++cuenta), difuso = o.difuso !== false;
-    var pinta = function (clase, color, d) { return "<path " + (color ? 'fill="' + color + '"' : 'class="' + clase + '"') + ' d="' + d + '"/>'; };
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-52 -52 104 104"' + (o.alto ? ' width="' + o.alto + '" height="' + o.alto + '"' : "") + ' aria-hidden="true" focusable="false">' +
-      (difuso ? filtro(fid, filas) + '<g filter="url(#' + fid + ')">' : "<g>") +
-      pinta("tg-c", o.color, t.color) + pinta("tg-t", o.tinta, t.tinta) + "</g></svg>";
+      pieza(id, "tg-med" + (++cuenta), o) + "</svg>";
   }
 
-  return { LOGOS: LOGOS, DIFUSO: DIFUSO, trazos: trazos, filtro: filtro, medalla: medalla, red: red };
+  return { LOGOS: LOGOS, DIFUSO: DIFUSO, anade: anade, trazos: trazos, filtro: filtro, pieza: pieza, medalla: medalla, red: red };
 });

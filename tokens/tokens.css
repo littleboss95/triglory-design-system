@@ -12,6 +12,10 @@
      de trofeo y de los programas de torneo) y Libre Franklin para todo lo demás. */
   --f-display: "Besley", Rockwell, Georgia, serif;
   --f-body: "Libre Franklin", "Franklin Gothic Medium", "Helvetica Neue", sans-serif;
+  /* La letra de marca: una geométrica algo estrecha, en cursiva. Escribe el nombre, siempre en minúsculas,
+     y destaca las palabras clave del texto (.destaca). A prueba: ver docs/principios.md */
+  --f-marca: "Sofia Sans Semi Condensed", "Libre Franklin", "Helvetica Neue", sans-serif;
+  --marca-peso: 700;
 
   --t-xs: 0.8125rem;   /* 13 */
   --t-sm: 0.9375rem;   /* 15 */

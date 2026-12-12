@@ -1,12 +1,25 @@
 /* Triglory · hero
-   Titular con una palabra subrayada en el color del evento, entradilla y dos acciones. A la derecha, la placa */
+   Titular con una palabra subrayada en el color del evento y escrita con la letra de marca, entradilla y dos
+   acciones. A la derecha, la placa */
 
 .hero { padding-block: clamp(2rem, 1rem + 4vw, 4.5rem) var(--section); }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.5rem, 4vw, 4.5rem); align-items: start; }
-.hero-txt { display: grid; gap: 1.5rem; padding-top: clamp(0rem, 3vw, 3rem); align-self: stretch; align-content: start; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto auto 1fr; }
-.hero h1 { font-size: var(--t-hero); line-height: 1.1; letter-spacing: -0.025em; }
+.hero-txt { container-type: inline-size; display: grid; gap: 1.5rem; padding-top: clamp(0rem, 3vw, 3rem); align-self: stretch; align-content: start; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto auto 1fr; }
+/* --fin es lo que ocupa el final del titular, en veces el cuerpo de la letra: con ese dato el cuerpo baja lo justo
+   para que quepa en la columna. Lo calcula titular/titular.js y se puede dejar escrito en el propio h1 */
+.hero h1 { font-size: var(--t-hero); font-size: min(var(--t-hero), calc(100cqi / var(--fin, 1))); line-height: 1.1; letter-spacing: -0.025em; }
 /* El subrayador es una caja de la altura de la letra, para no pisar la línea de arriba */
-.hero h1 mark { display: inline-block; line-height: 0.92; background: var(--accent); color: var(--on-accent); padding: 0.02em 0.12em 0.08em; margin-inline: -0.04em; }
+.hero h1 mark { display: inline-block; line-height: 0.92; background: var(--accent); color: var(--on-accent); padding: 0.02em 0.16em 0.08em 0.12em; margin-inline: -0.04em; }
+/* El final del titular no se parte: la palabra que cambia va siempre en el mismo renglón */
+.hero h1 .h1-fin { white-space: nowrap; }
+/* Palabra que cambia (titular/titular.js): la nueva sube desde abajo, la anterior se va por arriba y la caja
+   pasa de un ancho al otro. El recorte no toca la línea base */
+.hero h1 mark[data-palabras], [data-palabras] { display: inline-grid; justify-items: start; position: relative; clip-path: inset(0); white-space: nowrap; transition: width 0.5s cubic-bezier(0.3, 0, 0.2, 1); }
+[data-palabras] > span { grid-area: 1 / 1; transition: transform 0.5s cubic-bezier(0.3, 0, 0.2, 1), opacity 0.3s ease-out; }
+[data-palabras] > .sale { position: absolute; transform: translateY(-115%); opacity: 0; }
+[data-palabras] > .entra { transform: translateY(115%); }
 .hero-lead { font-size: var(--t-md); line-height: 1.4; max-width: 36ch; }
 .hero-acc { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
 .hero-dep { padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); font-size: var(--t-sm); max-width: 52ch; }
+/* Sin texto de apoyo: una raya que separa el texto de la placa cuando van uno encima de la otra */
+.hero-raya { display: none; width: 100%; height: 0; margin: 0; border: 0; border-top: 1px solid var(--line); }

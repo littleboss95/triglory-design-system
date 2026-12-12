@@ -11,20 +11,20 @@
 <script>
 /* La versión se puede pedir en la dirección, antes de pintar:
    ?v=<fondo>-<color>   claro | oscuro  y  lima | azul | violeta | pervinca | pera   (por ejemplo ?v=oscuro-pervinca)
-   ?logo=aro | canto | luna    ?letra=<una de las de logo/logo.js>    ?tinta=viva */
+   ?logo=aro | canto | luna | paso | desfase | mitades | ondas    ?letra=<una de las de logo/logo.js>    ?tinta=viva */
 (function () {
   var p = new URLSearchParams(location.search), r = document.documentElement;
   var v = String(p.get("v") || "").split("-");
   if ({ claro: 1, oscuro: 1 }[v[0]] === 1) r.setAttribute("data-theme", v[0]);
   if ({ lima: 1, azul: 1, violeta: 1, pervinca: 1, pera: 1 }[v[1]] === 1) r.setAttribute("data-accent", v[1]);
-  if ({ aro: 1, canto: 1, luna: 1 }[p.get("logo")] === 1) r.setAttribute("data-logo", p.get("logo"));
+  if ({ aro: 1, canto: 1, luna: 1, paso: 1, desfase: 1, mitades: 1, ondas: 1 }[p.get("logo")] === 1) r.setAttribute("data-logo", p.get("logo"));
   if (p.get("letra")) r.setAttribute("data-logo-letra", p.get("letra"));
   if (p.get("tinta") === "viva") r.setAttribute("data-logo-tinta", "viva");
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@500..900&family=Libre+Franklin:wght@400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@500..900&family=Libre+Franklin:wght@400..800&family=Sofia+Sans+Semi+Condensed:ital,wght@1,700&display=swap">
 <link rel="stylesheet" href="../css/triglory.css">
 <link rel="stylesheet" href="docs.css">
 </head>
@@ -33,7 +33,7 @@
 
 <header class="cab">
   <div class="wrap">
-    <a class="marca" href="#inicio" aria-label="Triglory, inicio"><b>Triglory</b></a>
+    <a class="marca" href="#inicio" aria-label="Triglory, inicio"><b>triglory</b></a>
     <nav class="nav" aria-label="Secciones">
       <a href="#color">Color</a>
       <a href="#letra">Letra</a>
@@ -148,7 +148,7 @@
     <div class="wrap">
       <div class="sec-cab">
         <h2>Letra</h2>
-        <p class="intro">Besley para titulares y números. Libre Franklin para todo lo demás.</p>
+        <p class="intro">Besley para titulares y números. Libre Franklin para el texto. La letra de marca para el nombre y las palabras clave.</p>
       </div>
       <div class="ds-escala" id="ds-escala">
         <div><span class="lbl">--t-hero</span><p style="font-family:var(--f-display);font-weight:800;font-size:var(--t-hero);line-height:1.1;letter-spacing:-0.025em">Que se recuerde</p></div>
@@ -158,6 +158,15 @@
         <div><span class="lbl">--t-base</span><p style="font-size:var(--t-base)">Texto corrido. La duración pesa poco: la memoria se queda con el mejor momento y con el final.</p></div>
         <div><span class="lbl">--t-sm</span><p style="font-size:var(--t-sm)">Botones, tarjetas, tablas y notas.</p></div>
         <div><span class="lbl">--t-xs</span><p style="font-size:var(--t-xs)">Etiquetas, fuentes y letra pequeña.</p></div>
+      </div>
+      <div class="ds-grupo">
+        <h3>Letra de marca</h3>
+        <div class="ds-marca-letra">
+          <p class="ds-marca-nombre destaca">triglory</p>
+          <p class="ds-marca-titular">Que tu evento sea <span class="destaca">memorable</span>.</p>
+          <p class="ds-marca-texto">Medallas y trofeos hechos <span class="destaca">capa a capa</span> con el nombre de tu evento.</p>
+        </div>
+        <p class="nota ds-aire">Sofia Sans Semi Condensed en cursiva 700 (<code>--f-marca</code>). Escribe el nombre, siempre en minúsculas, y con la clase <code>.destaca</code> marca una o dos palabras clave por pantalla.</p>
       </div>
       <div class="ds-grupo">
         <h3>Usos</h3>
@@ -184,7 +193,7 @@
     <div class="wrap">
       <div class="sec-cab">
         <h2>Logo</h2>
-        <p class="intro">Una medalla en trama de líneas y el nombre al lado. Hay tres dibujos a prueba.</p>
+        <p class="intro">Una medalla en trama de líneas y el nombre al lado, en minúsculas. Hay siete dibujos a prueba: los tres primeros y cuatro elegidos de la <a href="../logo/ronda-2/hoja.html">segunda ronda</a>.</p>
       </div>
       <div class="ds-medallas" id="ds-medallas"></div>
       <div class="ds-controles ds-aire">
@@ -195,9 +204,9 @@
       <div class="ds-grupo">
         <h3>Tamaños</h3>
         <div class="ds-fila ds-logos-fila">
-          <a class="marca ds-m60" href="#logo" aria-label="Triglory, a 60 px"><b>Triglory</b></a>
-          <a class="marca ds-m42" href="#logo" aria-label="Triglory, a 42 px"><b>Triglory</b></a>
-          <a class="marca ds-m28" href="#logo" aria-label="Triglory, a 28 px"><b>Triglory</b></a>
+          <a class="marca ds-m60" href="#logo" aria-label="Triglory, a 60 px"><b>triglory</b></a>
+          <a class="marca ds-m42" href="#logo" aria-label="Triglory, a 42 px"><b>triglory</b></a>
+          <a class="marca ds-m28" href="#logo" aria-label="Triglory, a 28 px"><b>triglory</b></a>
         </div>
         <p class="nota ds-aire">60 px en el pie, 42 px en el menú y 28 px en los móviles más estrechos.</p>
       </div>
@@ -511,7 +520,7 @@
 
 <footer class="pie">
   <div class="wrap">
-    <a class="marca" href="#inicio" aria-label="Triglory, inicio"><b>Triglory</b></a>
+    <a class="marca" href="#inicio" aria-label="Triglory, inicio"><b>triglory</b></a>
     <nav aria-label="Pie">
       <a href="#version">Versión</a>
       <a href="#color">Color</a>
@@ -613,6 +622,7 @@
 <script src="../tramas/datos.js"></script>
 <script src="../tramas/trama.js"></script>
 <script src="../logo/motor.js"></script>
+<script src="../logo/dibujos.js"></script>
 <script src="../logo/logo.js"></script>
 <script src="docs.js"></script>
 </body>

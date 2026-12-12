@@ -5,6 +5,7 @@
   "description": "Sistema de diseño de Triglory",
   "scripts": {
     "favicon": "node logo/favicon.mjs",
-    "iconos": "node iconos/genera.mjs"
+    "iconos": "node iconos/genera.mjs",
+    "dibujos": "node logo/dibujos.mjs"
   }
 }

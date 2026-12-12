@@ -3,7 +3,9 @@
     <pattern id="capas" width="6" height="4" patternUnits="userSpaceOnUse"><path d="M0 2H6" style="stroke:var(--ink)" stroke-width="0.7" opacity="0.5"/></pattern>
     <pattern id="capas-on" width="6" height="4" patternUnits="userSpaceOnUse"><path d="M0 2H6" style="stroke:var(--on-accent)" stroke-width="0.7" opacity="0.55"/></pattern>
     <g id="g-cinta"><path d="M42 6H56L64 37H54Z"/><path d="M78 6H64L56 37H66Z"/><circle cx="60" cy="41" r="4.5"/></g>
-    <!-- Supermedalla: la pieza de un torneo (una cuña con su punta de la estrella) y la de la liga -->
+    <!-- Supermedalla en el catálogo: las piezas de la serie, que encajan como un panal -->
+    <polygon id="g-hex" points="13,0 6.5,11.3 -6.5,11.3 -13,0 -6.5,-11.3 6.5,-11.3"/>
+    <!-- Supermedalla en el personalizador: la pieza de un torneo (una cuña con su punta de la estrella) y la de la liga -->
     <g id="g-cuna"><path d="M-6.2-10.1H6.2L15.1-23.4 7-35V-41H-7V-35L-15.1-23.4Z"/><path d="M-6.2-10.1 0-24.5 6.2-10.1"/></g>
     <polygon id="g-penta" points="-6,-8.25 6,-8.25 9.7,3.15 0,10.2 -9.7,3.15"/>
   </defs>
@@ -81,10 +83,10 @@
     <path class="d-g" d="M54 64a12 12 0 1 0 14 17a10 10 0 0 1-14-17Z"/><path class="d-g" d="M73 62v5M70.5 64.500h5"/>
   </symbol>
   <symbol id="d-serie" viewBox="0 0 120 120">
-    <g transform="translate(60 63) scale(1.2)">
-      <use href="#g-penta" class="d-a"/><use href="#g-cuna"/><use href="#g-cuna" transform="rotate(72)"/><use href="#g-cuna" transform="rotate(144)"/>
-      <use href="#g-cuna" transform="rotate(216)"/><use href="#g-cuna" transform="rotate(288)" stroke-dasharray="3 3"/>
-    </g>
+    <use href="#g-hex" class="d-a" transform="translate(60 62)"/>
+    <use href="#g-hex" transform="translate(60 39.5)"/><use href="#g-hex" transform="translate(79.5 50.750)"/>
+    <use href="#g-hex" transform="translate(79.5 73.250)"/><use href="#g-hex" transform="translate(60 84.5)"/>
+    <use href="#g-hex" transform="translate(40.5 73.250)"/><use href="#g-hex" transform="translate(40.5 50.750)" stroke-dasharray="3 3"/>
   </symbol>
   <symbol id="d-trofeo" viewBox="0 0 120 120">
     <path class="d-a" d="M40 20H80V42a20 20 0 0 1-40 0Z"/><path class="d-ho" d="M41 21H79V42a19 19 0 0 1-38 0Z"/>

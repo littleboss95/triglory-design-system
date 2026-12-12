@@ -16,7 +16,8 @@ Lo que ya está decidido, lo que sigue a prueba y lo que no está en este reposi
 ### Letra
 
 - **Besley** para titulares y números: una Clarendon, la letra de las placas de trofeo y de los programas de torneo.
-- **Libre Franklin** para todo lo demás.
+- **Libre Franklin** para el texto.
+- **La letra de marca** (`--f-marca`) escribe el nombre, siempre en minúsculas, y destaca una o dos palabras clave por pantalla con `.destaca`, como la palabra subrayada del titular. Es una geométrica algo estrecha en cursiva: el contrapunto de Besley, que es ancha y recta.
 - Nada de grotesca ancha con monoespaciada.
 - Siete tamaños, de 13 px a un titular que crece con la pantalla hasta 70 px.
 
@@ -43,7 +44,7 @@ Lo que ya está decidido, lo que sigue a prueba y lo que no está en este reposi
 
 ### Movimiento
 
-- Poco: el relleno de los botones y la pieza del hero, que se «imprime» capa a capa al cargar.
+- Poco: el relleno de los botones, la pieza del hero, que se «imprime» capa a capa al cargar, y la palabra marcada del titular, que cambia unas pocas veces y se queda en la última.
 - Con `prefers-reduced-motion` se quitan la animación de la pieza, el relleno progresivo de los botones y el desplazamiento suave.
 
 ### Adaptación
@@ -53,7 +54,8 @@ Lo que ya está decidido, lo que sigue a prueba y lo que no está en este reposi
 ## A prueba
 
 - **Nombre.** Triglory o Triglorix. Aquí va Triglory.
-- **Logo.** Tres dibujos de medalla (aro y núcleo, canto y media luna), doce letras para el nombre y dos tonos para la medalla (con menos luz o tal cual). De serie sale el aro con Besley, como en la web.
+- **Logo.** Tres dibujos de medalla (aro y núcleo, canto y media luna) y dos tonos para la medalla (con menos luz o tal cual). De serie sale el aro. Hay una segunda ronda de dibujos en `logo/ronda-2/hoja.html`: circulares y a dos tintas, en cuatro territorios (soles, líneas desplazadas, eclipses y tres). Cuatro de ella están ya en el selector: Paso, Desfase, Mitades y Tres ondas.
+- **Letra de marca.** La referencia es Meriko en cursiva seminegra, que es de pago. De serie va Sofia Sans Semi Condensed en cursiva 700, la libre que más se le parece en la forma (a y g de un solo ojo, redondas). Algo estrecha y no estrecha del todo: al lado de Besley, la estrecha queda flaca. Hay otras nueve para comparar en `logo/logo.js`.
 - **Fondo y color del evento.** Dos fondos (Blanco y Caucho) y cinco colores (lima, azul, violeta, pervinca y pera). De serie, blanco con lima.
 - **Favicon.** Ya es la media luna en pervinca.
 

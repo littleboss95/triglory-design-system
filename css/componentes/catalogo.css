@@ -1,0 +1,89 @@
+/* Triglory · catálogo
+   Tarjetas de pieza con sus dos acciones (añadir y ver), la tarjeta ancha con opciones que se combinan
+   y los dibujos a línea de iconos/iconos.svg */
+
+/* Cada pieza es una tarjeta con relleno propio, separada de las demás.
+   El borde es transparente en reposo y se vuelve de tinta al elegirla. */
+.piezas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.75rem, 1.6vw, 1.25rem); }
+.pieza {
+  --fig-paper: var(--card);
+  display: flex; flex-direction: column; gap: 0.65rem;
+  padding: 1.25rem 1.25rem 1.4rem;
+  background: var(--card);
+  border: 1px solid transparent;
+  scroll-margin-top: 6rem;
+}
+.pieza-top { display: flex; }
+.pieza p { font-size: var(--t-sm); color: var(--muted); }
+.pieza .para { font-size: var(--t-xs); color: var(--muted); margin-top: auto; padding-top: 0.5rem; }
+.pieza .para b { font-weight: 700; margin-right: 0.3em; }
+
+.dib { flex: 0 0 auto; width: 104px; height: 104px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Clases de los dibujos (viven dentro del sprite de símbolos) */
+.d-a { fill: var(--accent); }
+.d-p { fill: var(--fig-paper); }
+.d-k { fill: currentColor; stroke: none; }
+.d-o { fill: var(--on-accent); stroke: none; }
+.d-so { stroke: var(--on-accent); }
+.d-h { fill: url(#capas); stroke: none; }
+.d-ho { fill: url(#capas-on); stroke: none; }
+.d-n { fill: var(--fig-night); }
+.d-g { stroke: var(--glow); }
+
+/* Las dos acciones de cada pieza: añadirla y ver propuestas */
+.pieza-acc { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.35rem 0.9rem; margin-top: 0.4rem; }
+.pick {
+  flex: 1 1 11.5rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  min-height: 46px; padding: 0.4rem 0.9rem;
+  border: 1px solid currentColor; background-color: transparent; color: inherit;
+  font: inherit; font-size: var(--t-sm); font-weight: 700; text-align: left; cursor: pointer;
+}
+.pick::after { content: "+"; font-size: var(--t-md); font-weight: 500; line-height: 1; }
+.pick:hover { border-color: var(--ink); }
+.ver {
+  flex: 0 0 auto; min-height: 46px; padding: 0.4rem 0.1rem;
+  border: 0; background: transparent; color: inherit;
+  font: inherit; font-size: var(--t-sm); font-weight: 700; cursor: pointer;
+  text-decoration: underline; text-decoration-thickness: 0.09em; text-underline-offset: 0.2em;
+}
+.ver:hover { text-decoration-thickness: 0.16em; }
+
+.pieza.is-on { background: var(--accent); color: var(--on-accent); --fig-paper: var(--accent); border-color: var(--ink); }
+.pieza.is-on p, .pieza.is-on .para { color: inherit; }
+.pieza.is-on :focus-visible { outline-color: var(--on-accent); }
+.pieza.is-on .pick { background-color: var(--on-accent); color: var(--accent); border-color: var(--on-accent); --relleno: var(--accent); --relleno-texto: var(--on-accent); }
+.pieza.is-on .pick::after { content: "\2713"; }
+.pieza.is-on .pick:hover { color: var(--on-accent); border-color: var(--on-accent); }
+
+/* La medalla: una pieza y las opciones que se le suman, que se combinan entre sí.
+   Un solo marco de tinta las encierra; las opciones son un panel de ese mismo marco. */
+.pieza-ancha { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 0; padding: 0; border: 2px solid var(--ink); overflow: hidden; }
+.pieza-base { display: flex; flex-direction: column; gap: 0.65rem; padding: 1.25rem 1.25rem 1.4rem; }
+.pieza-ancha.is-on { background: var(--card); color: inherit; --fig-paper: var(--card); }
+.pieza-ancha.is-on .pieza-base { background: var(--accent); color: var(--on-accent); --fig-paper: var(--accent); }
+.pieza-ancha.is-on .opciones { border-color: var(--ink); }
+.pieza-ancha.is-on .opciones :focus-visible { outline-color: var(--accent-ink); }
+.opciones { --fig-paper: var(--card); min-width: 0; margin: 0; padding: 1.25rem 1.25rem 1.4rem; border: 0; border-left: 1px solid var(--line); background: transparent; }
+.opciones legend { float: left; width: 100%; padding: 0 0 0.7rem; margin-bottom: 0.8rem; border-bottom: 2px solid var(--ink); font-family: var(--f-display); font-weight: 700; font-size: var(--t-md); line-height: 1.15; }
+.opciones .nota { clear: both; margin-bottom: 0.9rem; }
+.opciones-lista { clear: both; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.25rem; }
+.opcion {
+  display: grid; grid-template-columns: auto 52px minmax(0, 1fr); align-items: center; gap: 0.75rem;
+  padding: 0.65rem 0.6rem; border-top: 1px solid var(--line); cursor: pointer;
+}
+.opcion input { width: 1.3rem; height: 1.3rem; margin: 0; accent-color: var(--accent-ink); cursor: pointer; }
+.opcion .dib { width: 52px; height: 52px; stroke-width: 2.6; }
+.opcion b { display: block; font-size: var(--t-sm); }
+.opcion small { display: block; font-size: var(--t-xs); line-height: 1.35; color: var(--muted); }
+.opcion:hover { background: var(--bg); }
+.opcion input:disabled { cursor: default; }
+.opcion.is-on { background: var(--accent); color: var(--on-accent); --fig-paper: var(--accent); box-shadow: inset 0 0 0 1.5px var(--ink); border-top-color: transparent; }
+.opcion.is-on small { color: inherit; }
+.opcion.is-on input { accent-color: var(--on-accent); }
+.pieza-ancha .opcion.is-on :focus-visible { outline-color: var(--on-accent); }
+
+/* La supermedalla admite las mismas opciones: se dice en una línea */
+.pieza .admite { font-size: var(--t-xs); font-weight: 700; color: inherit; }
+
+.cat-pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 1.5rem; }

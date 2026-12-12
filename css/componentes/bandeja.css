@@ -1,0 +1,15 @@
+/* Triglory · bandeja
+   La selección, fija abajo y siempre invertida respecto al tema */
+
+.bandeja { position: fixed; inset: auto 0 0 0; z-index: 40; background: var(--ink); color: var(--bg); border-top: 2px solid var(--accent); }
+.bandeja .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1.5rem; padding-block: 0.85rem; }
+.bandeja-txt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.9rem; min-width: 0; }
+.bandeja-n { font-family: var(--f-display); font-weight: 800; font-size: var(--t-md); }
+.bandeja-lista { font-size: var(--t-sm); }
+.bandeja-acc { display: flex; align-items: center; gap: 0.5rem 1rem; }
+.bandeja .btn { border-color: var(--bg); color: var(--bg); --relleno: var(--bg); --relleno-texto: var(--ink); }
+.bandeja .btn:hover { color: var(--ink); }
+.bandeja .btn-primary { color: var(--on-accent); }
+.bandeja .btn-llano { border-color: transparent; }
+.bandeja .btn-llano:hover { color: var(--bg); }
+.bandeja :focus-visible { outline-color: var(--bg); }

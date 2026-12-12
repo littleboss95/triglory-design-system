@@ -1,0 +1,30 @@
+/* Triglory · botones y redondez
+   Borde de 1 px y un relleno que entra de izquierda a derecha al pasar el ratón. Aquí está también la regla
+   que reparte los dos radios entre todos los componentes */
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+  min-height: 48px; padding: 0.7rem 1.3rem;
+  border: 1px solid var(--ink); background-color: transparent; color: var(--ink);
+  font: inherit; font-size: var(--t-sm); font-weight: 700; line-height: 1.1;
+  text-decoration: none; cursor: pointer;
+}
+/* Al pasar el ratón el botón se llena de izquierda a derecha, y se vacía al salir. El relleno es una capa de
+   fondo de un solo color que crece a lo ancho; cada contexto dice su color (--relleno) y el del texto encima
+   (--relleno-texto). Por eso los botones ponen su fondo con background-color: el atajo `background` borraría
+   la capa. */
+.btn, .pick {
+  --relleno: var(--ink); --relleno-texto: var(--bg);
+  background-image: linear-gradient(var(--relleno), var(--relleno));
+  background-repeat: no-repeat; background-position: 0 0; background-size: 0% 100%;
+  transition: background-size 0.35s cubic-bezier(0.3, 0, 0.2, 1), color 0.25s ease-out, border-color 0.25s ease-out;
+}
+.btn:hover, .pick:hover { background-size: 100% 100%; color: var(--relleno-texto); }
+/* Redondez: lo que se pulsa o se rellena lleva el radio pequeño; los recuadros, el mediano */
+.btn, .pick, .segmento span, .dep-piezas a,
+.resumen li, .opcion.is-on, .muestra, .form-ok, .hero h1 mark, .perso, .visor,
+.taller-modo button, .destino, .taller-pasos button, .puesto { border-radius: var(--r-s); }
+.pieza, .placa, .propuestas, .taller, .form { border-radius: var(--r-m); }
+.btn-primary { background-color: var(--accent); color: var(--on-accent); }
+.btn-llano { border-color: transparent; background-image: none; padding-inline: 0.2rem; text-decoration: underline; text-underline-offset: 0.2em; }
+.btn-llano:hover { color: var(--ink); text-decoration-thickness: 0.16em; }

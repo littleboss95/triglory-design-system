@@ -1,0 +1,28 @@
+/* Triglory · secciones y bandas
+   Cada sección lleva su titular con el texto de apoyo debajo. Dos bandas cambian de fondo y redefinen la
+   paleta: .sec-acento (el color del evento) y .sec-banda (contraste) */
+
+.sec { padding-block: var(--section); border-top: 1px solid var(--line); }
+/* El texto de apoyo va debajo del titular, nunca al lado */
+.sec-cab { display: grid; gap: 0.75rem; margin-bottom: clamp(1.75rem, 3vw, 2.75rem); }
+.sec-cab .intro { font-size: var(--t-md); line-height: 1.4; color: var(--muted); max-width: var(--measure); }
+.nota { color: var(--muted); font-size: var(--t-sm); max-width: var(--measure); }
+
+/* Dos secciones cambian de fondo para que la página no sea un solo color: primero el color
+   y después el negro. «Cuatro selecciones» va en el color del acento y «Cómo trabajamos» en
+   banda de contraste (negra en la versión clara, un escalón más clara que el fondo en la
+   oscura). Cada banda redefine la paleta, así que botones, filetes y textos se adaptan solos. */
+.sec-banda, .sec-acento { border-top: 0; background: var(--bg); color: var(--ink); }
+.sec-banda + .sec, .sec-acento + .sec { border-top-color: transparent; }
+.sec-banda {
+  --bg: var(--band-bg); --surface: var(--band-surface); --sunk: var(--band-sunk);
+  --ink: var(--band-ink); --muted: var(--band-muted); --line: var(--band-line);
+  --accent-ink: var(--band-accent-ink);
+  color-scheme: dark;
+}
+.sec-acento {
+  --bg: var(--accent); --surface: var(--accent); --sunk: var(--accent-line);
+  --ink: var(--on-accent); --muted: var(--accent-muted); --line: var(--accent-line);
+  --accent-ink: var(--on-accent);
+}
+.sec-acento ::selection { background: var(--on-accent); color: var(--accent); }

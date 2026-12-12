@@ -1,0 +1,9 @@
+/* Triglory · cabecera
+   Barra fija arriba con el logo (css/componentes/marca.css) y el menú */
+
+.cab { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--line); }
+.cab .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.25rem; }
+.nav { display: flex; align-items: center; gap: clamp(0.8rem, 2vw, 1.75rem); }
+.nav a:not(.btn) { font-size: var(--t-sm); font-weight: 500; text-decoration: none; padding-block: 0.6rem; }
+.nav a:not(.btn):hover { text-decoration: underline; }
+.nav .btn { min-height: 42px; padding-block: 0.5rem; }

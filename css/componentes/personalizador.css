@@ -1,0 +1,115 @@
+/* Triglory · personalizador
+   Ventana siempre en oscuro con tres pasos: tipo (pegatinas), opciones y colores o puesto */
+
+/* La ventana va siempre en oscuro, como la placa del hero: las pegatinas de los tipos y los modelos
+   se ven igual en las cuatro versiones. Redefine la paleta, así que botones y filetes se adaptan solos. */
+.taller {
+  --bg: var(--plate-bg); --surface: #181b1a; --sunk: #222624; --card: #1a1d1c;
+  --ink: var(--plate-ink); --muted: var(--plate-muted); --line: var(--plate-line);
+  --accent-ink: var(--band-accent-ink);
+  /* Pegatinas: tres colores planos y un crema, con la tinta que cada uno admite */
+  --peg-rojo: #ee4023; --peg-azul: #3d7df0; --peg-verde: #17913f; --peg-crema: #f3e9c9; --peg-noche: #101312; --peg-azul-tinta: #2456d6;
+  color-scheme: dark;
+  width: min(1120px, calc(100vw - 1.5rem)); max-height: calc(100dvh - 1.5rem);
+  padding: 0; overflow: hidden;
+  border: 2px solid var(--ink); background: var(--bg); color: var(--ink);
+}
+.taller[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.taller::backdrop { background: rgb(16 19 18 / 0.78); }
+.taller-cab { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; padding: 1rem clamp(1rem, 3vw, 1.5rem); border-bottom: 1px solid var(--line); }
+.taller-cab h2 { font-size: var(--t-lg); }
+.taller-cab .btn { min-height: 42px; padding-block: 0.5rem; }
+.taller-cuerpo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(1rem, 2.5vw, 1.75rem); padding: clamp(1rem, 3vw, 1.5rem); overflow: auto; }
+.taller-vista { position: sticky; top: 0; align-self: start; display: grid; gap: 0.6rem; }
+.taller-vista .visor { aspect-ratio: 1; }
+.taller[data-paso="colores"] .visor-3d, .taller[data-paso="puesto"] .visor-3d { cursor: crosshair; }
+.taller-ficha { font-size: var(--t-xs); color: var(--muted); }
+/* Subir el logo del evento: el mismo control que en el hero, debajo del modelo */
+.taller-logo { display: grid; gap: 0.4rem; }
+.taller-logo label.btn { min-height: 44px; padding-block: 0.5rem; cursor: pointer; }
+.taller-logo .perso-logo-acc:focus-within label.btn { outline: 3px solid var(--ink); outline-offset: 2px; }
+.taller-logo .nota { font-size: var(--t-xs); }
+.taller-logo .nota:empty, .perso-nota:empty { display: none; }
+.taller-panel { display: grid; gap: 1rem; align-content: start; min-width: 0; }
+.taller-pasos { display: flex; gap: 0.4rem; padding-bottom: 0.9rem; border-bottom: 2px solid var(--ink); }
+.taller-pasos button {
+  flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 0.4rem 0.6rem;
+  border: 1.5px solid var(--ink); background: transparent; color: var(--ink);
+  font: inherit; font-size: var(--t-sm); font-weight: 700; cursor: pointer;
+}
+.taller-pasos .num { font-weight: 800; }
+.taller-pasos button[aria-selected="true"] { background: var(--ink); color: var(--bg); }
+.taller-pasos button:hover:not([aria-selected="true"]) { background: var(--sunk); }
+.taller-paso { display: grid; gap: 0.9rem; align-content: start; }
+
+/* Tipos: una pegatina por tipo, cada una con su forma y su color */
+.pegatinas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; padding: 3px; }
+.pegatina {
+  --peg: var(--peg-rojo); --peg-fuerte: var(--peg-crema); --peg-fino: var(--peg-noche);
+  position: relative; display: grid; justify-items: start; align-content: space-between; gap: 0.65rem;
+  min-width: 0; min-height: 13.25rem; padding: 1.1rem 1.15rem 1.15rem;
+  border: 0; border-radius: 1.9rem; background: var(--peg); color: var(--peg-fuerte);
+  font: inherit; text-align: left; cursor: pointer;
+}
+.pegatina svg { width: 92px; height: 92px; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.pegatina b { max-width: 100%; font-size: var(--t-md); font-weight: 800; line-height: 1; letter-spacing: -0.01em; text-transform: uppercase; overflow-wrap: anywhere; }
+.pegatina small { display: flex; flex-wrap: wrap; gap: 0.1rem 0.7rem; width: 100%; padding-top: 0.5rem; border-top: 2px solid var(--peg-fuerte); color: var(--peg-fino); font-size: var(--t-xs); font-weight: 700; line-height: 1.3; }
+.pegatina:nth-child(4n + 1) { border-radius: 6.6rem / 5.4rem; padding-inline: 1.9rem; justify-items: center; text-align: center; }
+.pegatina:nth-child(4n + 1) small { justify-content: center; }
+.pegatina:nth-child(4n + 2) { --peg: var(--peg-azul); border-radius: 1.9rem 0.35rem 5.5rem 1.9rem; padding-right: 1.9rem; }
+.pegatina:nth-child(4n + 3) { --peg: var(--peg-verde); }
+.pegatina:nth-child(4n + 4) { --peg: var(--peg-crema); --peg-fuerte: var(--peg-azul-tinta); --peg-fino: var(--peg-azul-tinta); border-radius: 0.35rem; }
+/* Con tres tipos, el último ocupa la fila entera y va apaisado */
+.pegatina:last-child:nth-child(odd) { grid-column: 1 / -1; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 1.25rem; min-height: 0; border-radius: 1.9rem; }
+.pegatina:last-child:nth-child(odd) svg { grid-row: 1 / 3; }
+.pegatina:last-child:nth-child(odd) small { align-self: start; }
+.pegatina:hover { filter: brightness(1.06); }
+.pegatina:focus-visible, .pegatina[aria-checked="true"] { outline: 3px solid var(--peg-crema); outline-offset: 2px; }
+.pegatina[aria-checked="true"]::after {
+  content: "\2713"; position: absolute; top: 0.8rem; right: 0.9rem; display: grid; place-items: center;
+  width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--peg-noche); color: var(--peg-crema); font-size: var(--t-sm); font-weight: 800;
+}
+.pegatina:nth-child(4n + 1)[aria-checked="true"]::after { top: 1.5rem; right: 2.4rem; }
+
+.taller-ops { display: grid; }
+.taller-ops .opcion:last-child { border-bottom: 1px solid var(--line); }
+.taller-ops .opcion:hover { background: var(--sunk); }
+.taller-ops .opcion.is-on:hover { background: var(--accent); }
+
+/* Colores: destino (qué se colorea) y paleta de filamentos */
+.taller-modo { display: flex; gap: 0.4rem; }
+.taller-modo button, .destino {
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 40px; padding: 0.3rem 0.8rem;
+  border: 1.5px solid var(--ink); background: transparent; color: var(--ink);
+  font: inherit; font-size: var(--t-sm); font-weight: 600; cursor: pointer;
+}
+.taller-modo button[aria-pressed="true"], .destino[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.taller-destinos { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.destino i { flex: 0 0 auto; width: 1.1rem; height: 1.1rem; border-radius: 50%; border: 1.5px solid var(--muted); background: linear-gradient(135deg, var(--c) 0 50%, var(--c2, var(--c)) 50% 100%); }
+.paleta { display: grid; grid-template-columns: repeat(auto-fill, 44px); gap: 0.5rem; padding: 3px; }
+.tinte { width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 2px solid var(--muted); background: var(--c); cursor: pointer; }
+.tinte.metal { background: linear-gradient(135deg, #fff 0%, var(--c) 34%, var(--c) 58%, color-mix(in srgb, var(--c) 55%, #000) 100%); }
+.tinte.brilla { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px #7dffb2; border-color: #7dffb2; }
+.tinte:hover { transform: scale(1.08); }
+.tinte[aria-pressed="true"] { outline: 3px solid var(--ink); outline-offset: 3px; }
+/* Puesto de cada submedalla (supermedalla de liga): primero en oro, segundo en plata y tercero en bronce */
+.taller-puestos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+.puesto {
+  display: flex; align-items: center; gap: 0.6rem; min-height: 56px; padding: 0.5rem 0.7rem;
+  border: 1.5px solid var(--ink); background: transparent; color: var(--ink);
+  font: inherit; font-size: var(--t-sm); text-align: left; cursor: pointer;
+}
+.puesto i { flex: 0 0 auto; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font-style: normal; font-weight: 800; line-height: 1; color: #1c201e; }
+.puesto b, .puesto small { display: block; line-height: 1.2; }
+.puesto small { font-size: var(--t-xs); color: var(--muted); }
+.puesto:hover:not([aria-pressed="true"]) { background: var(--sunk); }
+.puesto[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.puesto[aria-pressed="true"] small { color: inherit; }
+#taller-reset { justify-self: start; min-height: 40px; }
+
+.taller-pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; padding: 0.9rem clamp(1rem, 3vw, 1.5rem); border-top: 1px solid var(--line); background: var(--surface); }
+.taller-pro { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; font-size: var(--t-sm); }
+.taller-pro p { max-width: 34ch; }
+.taller-pro .btn, .taller-nav .btn { min-height: 44px; padding-block: 0.5rem; }
+.taller-nav { display: flex; align-items: center; gap: 0.5rem 1rem; margin-left: auto; }
+.taller :focus-visible { outline-color: var(--ink); }

@@ -1,0 +1,44 @@
+/* Triglory · ventana de propuestas
+   Los modelos de cada pieza en visores cuadrados, con el fondo de la placa */
+
+.propuestas {
+  width: min(980px, calc(100vw - 1.5rem)); max-height: calc(100dvh - 1.5rem);
+  padding: clamp(1rem, 3vw, 1.75rem); overflow: auto;
+  border: 2px solid var(--ink); background: var(--bg); color: var(--ink);
+}
+.propuestas[open] { display: grid; gap: 1.1rem; }
+.propuestas::backdrop { background: rgb(16 19 18 / 0.78); }
+.prop-cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; }
+.prop-cab .btn { min-height: 42px; padding-block: 0.5rem; }
+.propuestas .muestra { margin: 0; }
+.prop-lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem 1rem; --rx: -16deg; --ry: 32deg; }
+.prop-lista li { display: grid; gap: 0.5rem; align-content: start; font-size: var(--t-sm); }
+.prop-lista li b { margin-right: 0.4em; }
+.visor {
+  aspect-ratio: 1; display: grid; place-items: center; overflow: hidden;
+  perspective: 760px; touch-action: none; cursor: grab;
+  background-color: var(--plate-bg);
+  background-image: radial-gradient(var(--plate-line) 1px, transparent 1.3px);
+  background-size: 18px 18px;
+  border: 1px solid var(--plate-line);
+  color: var(--plate-ink); --fig-paper: var(--plate-bg);
+}
+.visor.arrastra { cursor: grabbing; }
+/* Modelo 3D real (src/propuestas3d.js): un lienzo que ocupa el visor; el dibujo en capas queda oculto */
+.visor { position: relative; }
+.visor-3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.visor-luz {
+  position: absolute; right: 0.5rem; bottom: 0.5rem; z-index: 1; min-height: 36px; padding: 0.3rem 0.75rem;
+  font: inherit; font-weight: 600; cursor: pointer;
+  border: 1px solid var(--plate-line); border-radius: var(--r-s); background: var(--plate-bg); color: var(--plate-ink);
+}
+.visor-luz[aria-pressed="true"] { background: var(--plate-ink); color: var(--plate-bg); }
+.visor-luz:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Modelo de muestra: el dibujo de la pieza apilado en capas, como sale de la impresora */
+.modelo { position: relative; width: 68%; aspect-ratio: 1; transform-style: preserve-3d; transform: rotateX(var(--rx)) rotateY(var(--ry)); }
+.modelo .dib { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(calc((var(--i) - 5.5) * 2.4px)); }
+.modelo.var-b { --accent: var(--plate-ink); --on-accent: var(--plate-bg); --glow: var(--plate-ink); }
+.modelo.var-c { color: var(--accent); --fig-paper: var(--plate-ink); }
+.prop-pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; }
+.prop-giro { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.8rem; font-size: var(--t-sm); font-weight: 600; }
+.prop-giro input { width: min(260px, 60vw); min-height: 32px; margin: 0; accent-color: var(--accent-ink); }

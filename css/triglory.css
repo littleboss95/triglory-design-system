@@ -1,0 +1,29 @@
+/* Triglory · sistema de diseño
+   Una sola hoja que lo trae todo, en el orden en que tiene que ir. Para usar solo una parte, enlaza
+   tokens/tokens.css, css/base.css y los componentes que hagan falta, con adaptacion.css la última de ellos
+   y css/trama.css después.
+
+   La letra no va aquí: Besley (500 a 900) y Libre Franklin (400 a 800), de Google Fonts.
+   La versión de color se elige en <html>: data-theme="claro | oscuro" y
+   data-accent="lima | azul | violeta | pervinca | pera". */
+
+@import url("../tokens/tokens.css");
+@import url("base.css");
+@import url("componentes/botones.css");
+@import url("componentes/marca.css");
+@import url("componentes/cabecera.css");
+@import url("componentes/hero.css");
+@import url("componentes/placa.css");
+@import url("componentes/secciones.css");
+@import url("componentes/catalogo.css");
+@import url("componentes/bandeja.css");
+@import url("componentes/propuestas.css");
+@import url("componentes/personalizador.css");
+@import url("componentes/deportes.css");
+@import url("componentes/datos.css");
+@import url("componentes/pasos.css");
+@import url("componentes/eventos.css");
+@import url("componentes/contacto.css");
+@import url("componentes/pie.css");
+@import url("componentes/adaptacion.css");
+@import url("trama.css");

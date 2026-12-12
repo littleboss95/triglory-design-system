@@ -1,0 +1,97 @@
+/* Triglory · tramas de impresión
+   El lenguaje gráfico sale de la imprenta: el semitono. Una imagen se convierte en un solo color con líneas
+   o puntos que engordan donde hay más tono. Usos:
+   - .trama-figura: figuras en trama de líneas (tramas/trama.js las dibuja con los mapas de tramas/datos.js).
+   - .trama-placa: puntos que crecen hacia los bordes de la placa y dejan la pieza en claro.
+   - .trama-canto: los cuatro bordes de la placa se funden con la página en una trama de puntos.
+   - .trama-modelo, .dep-trama y .dib-trama: modelos 3D girando en trama de 1 bit (los pinta la web).
+   - .trama-borde: el canto de las bandas de color se deshace en puntos, solo con CSS.
+   Todas toman el color del CSS (`color`), así que siguen a la versión de color. Va después de los componentes */
+
+.trama { display: block; pointer-events: none; }
+
+/* Hero: las piezas en trama de líneas, al pie de la columna del texto */
+.trama-hero { align-self: start; width: 66.667%; max-width: 373px; margin-top: 1rem; margin-bottom: 0; }
+@media (max-width: 860px) { .trama-hero { display: none; } }
+
+/* Hero: la retícula uniforme de la placa pasa a ser un semitono que oscurece el centro */
+.placa { position: relative; background-image: none; }
+.placa > * { position: relative; }
+.placa > .trama-placa { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--plate-line); }
+/* Los bordes de la placa se funden con la página en una trama de puntos, por los cuatro lados: empieza 30 px
+   antes del borde y sigue hasta 46 px por fuera. El lienzo sobresale 47 px: por dentro tapa el borde con el color
+   de la página y deja ver la placa (y la cinta de la medalla) por los puntos; por fuera pinta los puntos del
+   color de la placa. Lo dibuja tramas/trama.js, que pone .con-canto al acabar. */
+.hero { overflow-x: clip; }
+.placa { --placa-pad: clamp(2rem, 3vw, 2.25rem); }
+.placa > .trama-canto { position: absolute; inset: -48px; width: calc(100% + 96px); height: calc(100% + 96px); z-index: 2; color: var(--plate-bg); --papel: var(--bg); }
+.placa.con-canto { border-color: transparent; border-radius: 0; overflow: visible; }
+/* En la oscura la placa casi no se despega del fondo: sube al tono de la banda para que el canto se vea */
+:root[data-theme="oscuro"] .placa { --plate-bg: var(--band-bg); }
+/* Apilado, el canto de arriba necesita aire para no rozar el texto */
+@media (max-width: 860px) { .placa { margin-top: 1.25rem; } }
+
+/* Bandas con arte a la derecha del titular */
+.con-trama { position: relative; }
+.trama-figura { width: 100%; aspect-ratio: 240 / 100; color: var(--ink); margin-bottom: 1.25rem; }
+/* Sobre el color del evento las figuras van en negro, como la tinta sobre el papel de color de un cartel */
+.sec-acento .trama-figura { color: var(--plate-bg); }
+/* El modelo tramado se amplía siempre un número entero de veces (2 x): así cada punto mide lo mismo */
+.trama-modelo { display: block; width: 208px; aspect-ratio: 104 / 152; color: var(--accent-ink); image-rendering: pixelated; margin-bottom: 1rem; }
+@media (min-width: 861px) {
+  .con-trama > .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 2rem; align-items: end; }
+  .con-trama > .wrap > * { grid-column: 1 / -1; }
+  .con-trama > .wrap > .sec-cab { grid-column: 1; grid-row: 1; }
+  .con-trama > .wrap > canvas { grid-column: 2; grid-row: 1; justify-self: end; margin-bottom: clamp(1.75rem, 3vw, 2.75rem); }
+  /* Las figuras suben hasta casi el borde de la banda, como en un cartel */
+  .con-trama .trama-figura { max-width: 600px; margin-top: calc(var(--section) * -0.55); }
+  /* Los corredores, más pequeños: acompañan al titular sin competir con él */
+  .con-trama .trama-menor { max-width: 400px; margin-top: calc(var(--section) * -0.3); }
+  .trama-modelo { margin-top: calc(var(--section) * -0.6); }
+}
+
+/* «Cuatro selecciones»: encima de cada deporte, su objeto (la pala, la pesa rusa, el corredor y el balón)
+   girando en la trama de los iconos del catálogo. Sobre el color del evento van en negro, como los corredores
+   de la cabecera de la sección. Ocupan una fila propia: las piezas y el botón siguen a la altura del título.
+   Sin 3D el lienzo sigue oculto y la fila no existe (.con-objeto lo pone home.js). */
+.dep-trama { grid-area: obj; display: block; justify-self: start; color: var(--plate-bg); image-rendering: pixelated; pointer-events: none; }
+.dep-trama[hidden] { display: none; }
+.dep.con-objeto { grid-template-areas: "obj . ." "tit pie btn"; row-gap: 0.75rem; }
+.dep.con-objeto > div:nth-of-type(1) { grid-area: tit; }
+.dep.con-objeto > div:nth-of-type(2) { grid-area: pie; }
+.dep.con-objeto > div:nth-of-type(3) { grid-area: btn; }
+@media (max-width: 1020px) { .dep.con-objeto { grid-template-areas: "obj ." "tit pie" ". btn"; } }
+@media (max-width: 620px) { .dep.con-objeto { grid-template-areas: "obj" "tit" "pie" "btn"; } }
+
+/* Catálogo: cada pieza gira sobre su tarjeta, sin recuadro. La tinta es la del acento donde se lee (el azul o
+   el violeta en la clara; en la oscura, el acento o su tono aclarado); en la clara con un acento claro (lima,
+   pervinca, pera), que no se lee sobre gris, la tinta negra. En una pieza elegida, la del texto de la tarjeta.
+   El lienzo se ajusta solo al hueco (tramado() con `caja`); el dibujo a línea se ve en el centro hasta que el
+   modelo se pinta. */
+:root { --tinta-pieza: var(--ink); }
+:root[data-accent="azul"], :root[data-accent="violeta"], :root[data-theme="oscuro"] { --tinta-pieza: var(--accent-ink); }
+.pieza-top.con-modelo { display: grid; place-items: center; width: 160px; height: 160px; }
+.pieza-top.con-modelo > * { grid-area: 1 / 1; }
+.dib-trama { image-rendering: pixelated; pointer-events: none; color: var(--tinta-pieza); }
+.pieza.is-on .dib-trama { color: var(--on-accent); }
+.pieza-top.con-trama > .dib { visibility: hidden; }
+
+/* Canto de las bandas: cinco filas de puntos cada vez más pequeños, del color de la banda.
+   Va como último hijo de la banda y cuelga de su borde de abajo, así que la banda tiene que hacer de marco
+   (en la web solo lo hacía .con-trama, y sin ella el canto se iba al pie de la ventana) */
+.sec-banda, .sec-acento { position: relative; }
+.trama-borde {
+  position: absolute; left: 0; right: 0; top: 100%; height: 56px; pointer-events: none;
+  --c: var(--bg);
+  background:
+    radial-gradient(circle, var(--c) 6.9px, transparent 7.4px) 0 -7px / 14px 14px repeat-x,
+    radial-gradient(circle, var(--c) 5.2px, transparent 5.7px) 7px 5px / 14px 14px repeat-x,
+    radial-gradient(circle, var(--c) 3.7px, transparent 4.2px) 0 17px / 14px 14px repeat-x,
+    radial-gradient(circle, var(--c) 2.3px, transparent 2.8px) 7px 29px / 14px 14px repeat-x,
+    radial-gradient(circle, var(--c) 1.1px, transparent 1.6px) 0 41px / 14px 14px repeat-x;
+}
+/* En el móvil el margen de las secciones mide lo mismo que el canto de puntos, y el titular de la sección
+   siguiente quedaba pegado a él: baja lo que ocupan los puntos (44 px) */
+@media (max-width: 620px) {
+  .sec-banda + .sec, .sec-acento + .sec { padding-top: calc(var(--section) + 2.75rem); }
+}

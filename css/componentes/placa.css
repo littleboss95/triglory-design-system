@@ -1,0 +1,101 @@
+/* Triglory · placa
+   El recuadro oscuro del hero, igual en todas las versiones de color: la pieza, las flechas que la cambian y
+   los controles para probarla (nombre del evento, metal o puesto) */
+
+.placa {
+  background-color: var(--plate-bg);
+  background-image: radial-gradient(var(--plate-line) 1px, transparent 1.3px);
+  background-size: 18px 18px;
+  color: var(--plate-ink);
+  border: 1px solid var(--plate-line);
+  --placa-pad: clamp(1.1rem, 2.5vw, 1.75rem);
+  padding: var(--placa-pad);
+  display: grid; gap: 1.25rem;
+  overflow: hidden;
+}
+.placa :focus-visible { outline-color: var(--plate-ink); }
+.medalla { display: block; width: min(100%, 330px); height: auto; margin-inline: auto; }
+.medalla text { font-family: var(--f-display); font-weight: 800; fill: var(--on-accent); text-transform: uppercase; }
+.m-cinta-a { fill: var(--plate-ink); }
+.m-cinta-b { fill: var(--plate-muted); }
+.m-cinta-raya { fill: var(--accent); }
+.m-anilla { fill: none; stroke: var(--plate-ink); stroke-width: 7; }
+.m-disco { fill: var(--accent); stroke: var(--plate-ink); stroke-width: 3; }
+.m-capas { fill: url(#capas-on); opacity: 0.5; }
+.m-filete { fill: none; stroke: var(--on-accent); stroke-width: 2; }
+.m-motivo { fill: none; stroke: var(--on-accent); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.m-motivo .lleno { fill: var(--on-accent); stroke: none; }
+#m-inf { font-size: 17px; letter-spacing: 0.2em; }
+/* Medalla 3D (js/medalla3d.js): ocupa el ancho de la placa y llega a su borde de arriba,
+   para que la cinta salga del marco. Si no hay WebGL se queda el SVG de arriba. */
+.m3d { margin: calc(-1 * var(--placa-pad)) calc(-1 * var(--placa-pad)) 0; aspect-ratio: 20 / 19; max-height: 460px; }
+.m3d canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.m3d canvas.sobre { cursor: grab; }
+.m3d canvas.agarrada { cursor: grabbing; }
+.con-3d .medalla { display: none; }
+.m3d-nota { margin-top: -1.5rem; text-align: center; }
+/* Flechas a los lados de la pieza: cambian la medalla por el trofeo o por la supermedalla. Van sobre el
+   lienzo, a media altura y pegadas a la pieza: la medalla mide de ancho el 65 % del alto del lienzo (que es
+   el 95 % de su ancho, con un tope de 460 px), así que entre las dos flechas quedan ella y un margen. */
+.placa > .m3d-flechas { position: absolute; inset: 0 0 auto 0; aspect-ratio: 20 / 19; max-height: 460px; z-index: 3; pointer-events: none;
+  display: flex; align-items: center; justify-content: center; gap: min(66%, 324px); }
+.m3d-flecha {
+  pointer-events: auto; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; cursor: pointer;
+  border: 1px solid var(--plate-ink); border-radius: var(--r-s); color: var(--plate-ink); background-color: var(--plate-bg);
+  --relleno: var(--plate-ink); --relleno-texto: var(--plate-bg);
+  background-image: linear-gradient(var(--relleno), var(--relleno)); background-repeat: no-repeat; background-size: 0% 100%;
+  transition: background-size 0.35s cubic-bezier(0.3, 0, 0.2, 1), color 0.25s ease-out;
+}
+.m3d-flecha[data-dir="-1"] { background-position: 100% 0; }
+/* Solo con ratón: en táctil el relleno se quedaría puesto después de tocar */
+@media (hover: hover) { .m3d-flecha:hover { background-size: 100% 100%; color: var(--relleno-texto); } }
+.m3d-flecha:active { background-size: 100% 100%; color: var(--relleno-texto); }
+.m3d-flecha svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.perso { display: grid; gap: 0.9rem; background: var(--plate-bg); padding: 1rem; border: 1px solid var(--plate-line); }
+.perso label, .perso legend { display: block; padding: 0; margin-bottom: 0.4rem; color: var(--plate-ink); }
+.perso input[type="text"] {
+  width: 100%; min-height: 48px; padding: 0.6rem 0.8rem;
+  background: transparent; color: var(--plate-ink);
+  border: 1.5px solid var(--plate-ink); border-radius: var(--r-s);
+  font: inherit; font-weight: 600;
+}
+.perso input[type="text"]::placeholder { color: var(--plate-muted); font-weight: 400; opacity: 1; }
+.perso-logo-acc { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; }
+.perso-acc { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+.perso-acc .btn { padding: 0.5rem 1.1rem; cursor: pointer; }
+/* Tres muestras al lado del botón: el metal del interior del trofeo o el puesto de la supermedalla (primero en
+   oro, segundo en plata y tercero en bronce; entonces llevan su número). Con la medalla no se ven, pero guardan
+   su sitio: así la placa mide lo mismo con cualquier pieza, también cuando no caben en la fila del botón. */
+.perso-metal { display: flex; gap: 0.15rem; border: 0; padding: 0; margin: 0; min-width: 0; }
+.perso-metal[hidden] { display: flex !important; visibility: hidden; }   /* gana a la regla general de [hidden] */
+.perso .perso-metal label { position: relative; display: grid; place-items: center; width: 40px; height: 44px; margin: 0; cursor: pointer; }
+.perso-metal input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.perso-metal i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; box-shadow: 0 0 0 1px var(--plate-line);
+  font-style: normal; font-size: 0.8rem; font-weight: 800; line-height: 1; color: #1c201e; }
+.placa[data-producto="supermedalla"] .perso-metal .metal-oro::after { content: "1"; }
+.placa[data-producto="supermedalla"] .perso-metal .metal-plata::after { content: "2"; }
+.placa[data-producto="supermedalla"] .perso-metal .metal-bronce::after { content: "3"; }
+.perso-metal input:checked + i { box-shadow: 0 0 0 2px var(--plate-bg), 0 0 0 4px var(--plate-ink); }
+.perso-metal input:focus-visible + i { outline: 3px solid var(--plate-ink); outline-offset: 5px; }
+.metal-oro { background: linear-gradient(135deg, #f6dc8a, #e0b03c 45%, #9a7420); }
+.metal-plata { background: linear-gradient(135deg, #ffffff, #d3d7da 45%, #8a9094); }
+.metal-bronce { background: linear-gradient(135deg, #e7b185, #b8743c 45%, #74441c); }
+/* Botones sobre la placa oscura del hero */
+.btn-placa, .perso .btn-llano { border-color: var(--plate-ink); color: var(--plate-ink); min-height: 44px; padding-block: 0.5rem; }
+.btn-placa { --relleno: var(--plate-ink); --relleno-texto: var(--plate-bg); }
+.perso .btn-llano { border-color: transparent; }
+.perso .btn-llano:hover { color: var(--plate-ink); }
+.segmento { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.segmento label { margin: 0; position: relative; cursor: pointer; }
+.segmento input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.segmento span { display: inline-flex; align-items: center; min-height: 40px; padding: 0.3rem 0.8rem; border: 1.5px solid var(--plate-ink); font-size: var(--t-sm); font-weight: 600; }
+.segmento input:checked + span { background: var(--accent); color: var(--on-accent); }
+.segmento input:focus-visible + span { outline: 3px solid var(--plate-ink); outline-offset: 2px; }
+.perso-nota { font-size: var(--t-xs); color: var(--plate-muted); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Único momento animado: la pieza se «imprime» capa a capa al cargar */
+  .m-impresion { transform-box: fill-box; transform-origin: 50% 100%; animation: imprimir 0.4s cubic-bezier(0.25, 0.7, 0.2, 1) both; }
+  @keyframes imprimir { from { transform: scaleY(0.12); } to { transform: scaleY(1); } }
+}

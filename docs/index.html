@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="es" data-theme="claro" data-accent="lima" data-logo="aro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triglory | Sistema de Diseño</title>
+<meta name="description" content="El sistema de diseño de Triglory en uso: color, letra, logo, componentes, tramas, iconos y materiales.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="../logo/favicon.svg">
+<link rel="alternate icon" type="image/png" href="../logo/favicon.png">
+<script>
+/* La versión se puede pedir en la dirección, antes de pintar:
+   ?v=<fondo>-<color>   claro | oscuro  y  lima | azul | violeta | pervinca | pera   (por ejemplo ?v=oscuro-pervinca)
+   ?logo=aro | canto | luna    ?letra=<una de las de logo/logo.js>    ?tinta=viva */
+(function () {
+  var p = new URLSearchParams(location.search), r = document.documentElement;
+  var v = String(p.get("v") || "").split("-");
+  if ({ claro: 1, oscuro: 1 }[v[0]] === 1) r.setAttribute("data-theme", v[0]);
+  if ({ lima: 1, azul: 1, violeta: 1, pervinca: 1, pera: 1 }[v[1]] === 1) r.setAttribute("data-accent", v[1]);
+  if ({ aro: 1, canto: 1, luna: 1 }[p.get("logo")] === 1) r.setAttribute("data-logo", p.get("logo"));
+  if (p.get("letra")) r.setAttribute("data-logo-letra", p.get("letra"));
+  if (p.get("tinta") === "viva") r.setAttribute("data-logo-tinta", "viva");
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@500..900&family=Libre+Franklin:wght@400..800&display=swap">
+<link rel="stylesheet" href="../css/triglory.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<script src="../iconos/iconos.js"></script>
+
+<header class="cab">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Triglory, inicio"><b>Triglory</b></a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#color">Color</a>
+      <a href="#letra">Letra</a>
+      <a href="#logo">Logo</a>
+      <a href="#componentes">Componentes</a>
+      <a href="#tramas">Tramas</a>
+      <a class="btn btn-primary" href="#version">Cambiar de versión</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- Hero: titular con subrayador, entradilla, dos acciones y la placa -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-txt">
+        <h1>Todo lo que ya está <mark>definido</mark>.</h1>
+        <p class="hero-lead">El sistema de diseño de Triglory: color, letra, logo, componentes y tramas.</p>
+        <div class="hero-acc">
+          <a class="btn btn-primary" href="#componentes">Ver los componentes</a>
+          <a class="btn btn-llano" href="#version">Cambiar de versión</a>
+        </div>
+        <p class="hero-dep">Esta página está hecha con el propio sistema. Lo que se ve aquí es lo que hay en la carpeta <code>css</code>.</p>
+        <canvas class="trama trama-figura trama-hero" data-trama="lineas" data-fuente="piezas" aria-hidden="true"></canvas>
+      </div>
+
+      <div class="placa" data-producto="medalla">
+        <canvas class="trama trama-placa" data-trama="puntos" data-fuente="foco" aria-hidden="true"></canvas>
+        <canvas class="trama trama-canto" data-trama="canto" aria-hidden="true"></canvas>
+        <svg class="medalla" viewBox="0 0 400 446" role="img" aria-labelledby="medalla-t">
+          <title id="medalla-t">Vista previa de una medalla con el nombre de tu evento</title>
+          <defs>
+            <path id="arco-sup" d="M96 290A104 104 0 0 1 304 290"/>
+            <path id="arco-inf" d="M73 290A127 127 0 0 0 327 290"/>
+            <clipPath id="clip-imp"><rect class="m-impresion" x="0" y="0" width="400" height="446"/></clipPath>
+          </defs>
+          <g clip-path="url(#clip-imp)">
+            <path class="m-cinta-b" d="M288 0H232L186 134H224Z"/>
+            <path class="m-cinta-a" d="M112 0H168L214 134H176Z"/>
+            <path class="m-cinta-raya" d="M133 0H147L198 134H184Z"/>
+            <rect class="m-anilla" x="174" y="120" width="52" height="26" rx="6"/>
+            <circle class="m-disco" cx="200" cy="290" r="150"/>
+            <circle class="m-capas" cx="200" cy="290" r="148"/>
+            <circle class="m-filete" cx="200" cy="290" r="138"/>
+            <circle class="m-filete" cx="200" cy="290" r="90"/>
+            <text id="m-sup" font-size="26" letter-spacing="1"><textPath href="#arco-sup" startOffset="50%" text-anchor="middle" id="m-nombre">Tu evento aquí</textPath></text>
+            <text id="m-inf"><textPath href="#arco-inf" startOffset="50%" text-anchor="middle">Finisher</textPath></text>
+            <g class="m-motivo">
+              <polygon points="200,238 212.9,272.2 249.5,273.9 220.9,296.8 230.6,332.1 200,312 169.4,332.1 179.1,296.8 150.5,273.9 187.1,272.2"/>
+            </g>
+          </g>
+        </svg>
+
+        <div class="perso">
+          <div>
+            <label class="lbl" for="ev-nombre">Pruébalo con el nombre de tu evento</label>
+            <input type="text" id="ev-nombre" name="ev-nombre" maxlength="30" autocomplete="off" placeholder="Por ejemplo, Open de primavera">
+          </div>
+          <div class="perso-acc">
+            <button type="button" class="btn btn-placa" data-abre="taller">Personalizar en detalle</button>
+            <fieldset class="perso-metal">
+              <legend class="vh">Metal</legend>
+              <label title="Oro"><input type="radio" name="ev-metal" value="oro" checked><i class="metal-oro"></i><span class="vh">Oro</span></label>
+              <label title="Plata"><input type="radio" name="ev-metal" value="plata"><i class="metal-plata"></i><span class="vh">Plata</span></label>
+              <label title="Bronce"><input type="radio" name="ev-metal" value="bronce"><i class="metal-bronce"></i><span class="vh">Bronce</span></label>
+            </fieldset>
+          </div>
+          <p class="perso-nota">La medalla de esta placa es el dibujo de respaldo. En la web la sustituye el modelo 3D.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Versión de color -->
+  <section class="sec" id="version">
+    <div class="wrap">
+      <div class="sec-cab">
+        <h2>Versión de color</h2>
+        <p class="intro">Dos fondos y cinco colores de evento. Toda la página cambia con ellos.</p>
+      </div>
+      <div class="ds-controles">
+        <div><p class="lbl">Fondo</p><div class="taller-destinos" id="ds-temas" role="group" aria-label="Fondo"></div></div>
+        <div><p class="lbl">Color del evento</p><div class="taller-destinos" id="ds-acentos" role="group" aria-label="Color del evento"></div></div>
+      </div>
+      <p class="nota ds-aire">Se elige en <code>&lt;html data-theme data-accent&gt;</code>. El fondo y el color definitivos están por decidir.</p>
+    </div>
+  </section>
+
+  <!-- Color -->
+  <section class="sec" id="color">
+    <div class="wrap">
+      <div class="sec-cab">
+        <h2>Color</h2>
+        <p class="intro">Los valores son los de la versión elegida arriba.</p>
+      </div>
+      <div id="ds-colores"></div>
+      <div class="ds-grupo">
+        <h3>Contraste</h3>
+        <div class="tabla-caja">
+          <table class="eventos">
+            <thead><tr><th scope="col">Texto</th><th scope="col">Fondo</th><th scope="col">Dónde</th><th scope="col">Contraste</th><th scope="col">Texto normal (4,5:1)</th></tr></thead>
+            <tbody id="ds-contraste"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Letra -->
+  <section class="sec" id="letra">
+    <div class="wrap">
+      <div class="sec-cab">
+        <h2>Letra</h2>
+        <p class="intro">Besley para titulares y números. Libre Franklin para todo lo demás.</p>
+      </div>
+      <div class="ds-escala" id="ds-escala">
+        <div><span class="lbl">--t-hero</span><p style="font-family:var(--f-display);font-weight:800;font-size:var(--t-hero);line-height:1.1;letter-spacing:-0.025em">Que se recuerde</p></div>
+        <div><span class="lbl">--t-xl</span><p style="font-family:var(--f-display);font-weight:800;font-size:var(--t-xl);line-height:1.06;letter-spacing:-0.015em">Titular de sección</p></div>
+        <div><span class="lbl">--t-lg</span><p style="font-family:var(--f-display);font-weight:800;font-size:var(--t-lg);line-height:1.06">Titular de ventana</p></div>
+        <div><span class="lbl">--t-md</span><p style="font-family:var(--f-display);font-weight:700;font-size:var(--t-md);line-height:1.15">Titular de tarjeta y entradilla</p></div>
+        <div><span class="lbl">--t-base</span><p style="font-size:var(--t-base)">Texto corrido. La duración pesa poco: la memoria se queda con el mejor momento y con el final.</p></div>
+        <div><span class="lbl">--t-sm</span><p style="font-size:var(--t-sm)">Botones, tarjetas, tablas y notas.</p></div>
+        <div><span class="lbl">--t-xs</span><p style="font-size:var(--t-xs)">Etiquetas, fuentes y letra pequeña.</p></div>
+      </div>
+      <div class="ds-grupo">
+        <h3>Usos</h3>
+        <div class="ds-fila">
+          <span class="lbl">Etiqueta de campo o de aviso</span>
+          <span class="num">Cifras tabulares: 1.250 · 48 · 350</span>
+          <a href="#letra">Enlace con subrayado fino</a>
+        </div>
+      </div>
+      <div class="ds-grupo">
+        <h3>Medidas</h3>
+        <div class="tabla-caja">
+          <table class="eventos">
+            <thead><tr><th scope="col">Token</th><th scope="col">Valor</th><th scope="col">Para qué</th></tr></thead>
+            <tbody id="ds-medidas"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Logo -->
+  <section class="sec" id="logo">
+    <div class="wrap">
+      <div class="sec-cab">
+        <h2>Logo</h2>
+        <p class="intro">Una medalla en trama de líneas y el nombre al lado. Hay tres dibujos a prueba.</p>
+      </div>
+      <div class="ds-medallas" id="ds-medallas"></div>
+      <div class="ds-controles ds-aire">
+        <div><p class="lbl">Dibujo</p><div class="taller-destinos" id="ds-logos" role="group" aria-label="Dibujo del logo"></div></div>
+        <div class="campo"><label for="ds-letra">Letra del nombre</label><select id="ds-letra"></select></div>
+        <div><p class="lbl">Color de la medalla</p><div class="taller-destinos" id="ds-tintas" role="group" aria-label="Color de la medalla"></div></div>
+      </div>
+      <div class="ds-grupo">
+        <h3>Tamaños</h3>
+        <div class="ds-fila ds-logos-fila">
+          <a class="marca ds-m60" href="#logo" aria-label="Triglory, a 60 px"><b>Triglory</b></a>
+          <a class="marca ds-m42" href="#logo" aria-label="Triglory, a 42 px"><b>Triglory</b></a>
+          <a class="marca ds-m28" href="#logo" aria-label="Triglory, a 28 px"><b>Triglory</b></a>
+        </div>
+        <p class="nota ds-aire">60 px en el pie, 42 px en el menú y 28 px en los móviles más estrechos.</p>
+      </div>
+      <div class="ds-grupo">
+        <h3>Favicon</h3>
+        <div class="ds-fila">
+          <img src="../logo/favicon.svg" width="16" height="16" alt="Favicon a 16 px">
+          <img src="../logo/favicon.svg" width="32" height="32" alt="Favicon a 32 px">
+          <img src="../logo/favicon.svg" width="64" height="64" alt="Favicon a 64 px">
+          <p class="nota">La media luna en pervinca, con siete líneas y sin difuminado para que se lea a 16 px.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Componentes sueltos -->
+  <section class="sec" id="componentes">
+    <div class="wrap">
+      <div class="sec-cab">
+        <h2>Componentes</h2>
+        <p class="intro">Sin sombras, con filete y con un radio mínimo.</p>
+      </div>
+
+      <div class="ds-grupo">
+        <h3>Botones</h3>
+        <div class="ds-fila">
+          <a class="btn btn-primary" href="#componentes">Pedir propuesta</a>
+          <a class="btn" href="#componentes">¿No ves lo que buscas?</a>
+          <a class="btn btn-llano" href="#componentes">Vaciar</a>
+          <button type="button" class="ver">Ver propuestas</button>
+        </div>
+        <p class="nota ds-aire">Borde de 1 px. Al pasar el ratón se llenan de izquierda a derecha.</p>
+        <div class="ds-en-placa ds-fila ds-aire">
+          <button type="button" class="btn btn-placa">Personalizar en detalle</button>
+          <button type="button" class="m3d-flecha" data-dir="-1" aria-label="Pieza anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7"/></svg></button>
+          <button type="button" class="m3d-flecha" data-dir="1" aria-label="Pieza siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5l7 7-7 7"/></svg></button>
+          <div class="segmento" role="group" aria-label="Ejemplo de selector">
+            <label><input type="radio" name="ds-seg" checked><span>Finisher</span></label>
+            <label><input type="radio" name="ds-seg"><span>Campeón</span></label>
+            <label><input type="radio" name="ds-seg"><span>Podio</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-grupo">
+        <h3>Radios</h3>
+        <div class="ds-fila">
+          <span class="ds-radio" style="border-radius:var(--r-s)"><b>--r-s</b> 6 px<small>Lo que se pulsa o se rellena</small></span>
+          <span class="ds-radio" style="border-radius:var(--r-m)"><b>--r-m</b> 10 px<small>Los recuadros</small></span>
+        </div>
+      </div>
+
+      <div class="ds-grupo">
+        <h3>Aviso</h3>
+        <p class="muestra"><strong class="lbl">Datos de ejemplo</strong><span>Estas filas son de muestra y se sustituirán por los primeros eventos reales.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catálogo -->
+  <section class="sec" id="catalogo">
+    <div class="wrap">
+      <div class="sec-cab">
+        <h2>Tarjetas de pieza</h2>
+        <p class="intro">El color aparece cuando se elige una.</p>
+      </div>
+      <ul class="piezas">
+        <li class="pieza pieza-ancha">
+          <div class="pieza-base">
+            <div class="pieza-top"><svg class="dib" aria-hidden="true"><use href="#d-medalla"/></svg></div>
+            <h3>Medalla</h3>
+            <p>Una medalla con el diseño de tu evento. Eliges el tipo, las opciones y los colores.</p>
+            <p class="para"><b>Para</b>todos los participantes</p>
+            <div class="pieza-acc"><button type="button" class="pick" aria-pressed="false">Añadir a mi evento</button><button type="button" class="ver" data-abre="taller">Personalizar</button></div>
+          </div>
+          <fieldset class="opciones">
+            <legend>Opciones para la misma medalla</legend>
+            <p class="nota">Se combinan entre sí. Por ejemplo, una medalla nocturna con NFC.</p>
+            <div class="opciones-lista">
+              <label class="opcion"><input type="checkbox"><svg class="dib" aria-hidden="true"><use href="#d-nfc"/></svg><span><b>NFC</b><small>Acercas el móvil y se abre la página del evento.</small></span></label>
+              <label class="opcion"><input type="checkbox"><svg class="dib" aria-hidden="true"><use href="#d-puzzle"/></svg><span><b>Puzzle por parejas</b><small>Dos mitades que encajan con la de tu pareja.</small></span></label>
+              <label class="opcion is-on"><input type="checkbox" checked><svg class="dib" aria-hidden="true"><use href="#d-relieve"/></svg><span><b>Recorrido en relieve</b><small>El trazado y el desnivel de la prueba.</small></span></label>
+              <label class="opcion"><input type="checkbox"><svg class="dib" aria-hidden="true"><use href="#d-nocturna"/></svg><span><b>Nocturna</b><small>Detalles que solo se ven a oscuras.</small></span></label>
+            </div>
+          </fieldset>
+        </li>
+        <li class="pieza">
+          <div class="pieza-top"><svg class="dib" aria-hidden="true"><use href="#d-serie"/></svg></div>
+          <h3>Supermedalla de liga</h3>
+          <p>Cada torneo entrega una medalla con el puesto conseguido. Juntas forman la estrella de la liga.</p>
+          <p class="admite">Admite las mismas opciones que la medalla estándar</p>
+          <p class="para"><b>Para</b>ligas y circuitos</p>
+          <div class="pieza-acc"><button type="button" class="pick" aria-pressed="false">Añadir a mi evento</button><button type="button" class="ver" data-abre="taller">Personalizar</button></div>
+        </li>
+        <li class="pieza is-on">
+          <div class="pieza-top"><svg class="dib" aria-hidden="true"><use href="#d-trofeo"/></svg></div>
+          <h3>Trofeo</h3>
+          <p>Diseñado para tu evento, con su nombre, la edición y la categoría.</p>
+          <p class="para"><b>Para</b>el podio</p>
+          <div class="pieza-acc"><button type="button" class="pick" aria-pressed="true">Añadir a mi evento</button><button type="button" class="ver" data-abre="taller">Personalizar</button></div>
+        </li>
+        <li class="pieza">
+          <div class="pieza-top"><svg class="dib" aria-hidden="true"><use href="#d-llavero"/></svg></div>
+          <h3>Llavero</h3>
+          <p>Un recuerdo que se usa a diario, con el nombre del evento y el icono de tu deporte.</p>
+          <p class="para"><b>Para</b>todos los participantes</p>
+          <div class="pieza-acc"><button type="button" class="pick" aria-pressed="false">Añadir a mi evento</button><button type="button" class="ver" data-abre="propuestas">Ver propuestas</button></div>
+        </li>
+      </ul>
+      <div class="cat-pie">
+        <p class="nota">En la web, cada dibujo se cambia por su modelo 3D girando en trama.</p>
+        <button type="button" class="btn" id="ds-bandeja-boton" aria-pressed="false">Enseñar la bandeja</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Banda del color del evento -->
+  <section class="sec sec-acento con-trama" id="tramas">
+    <div class="wrap">
+      <canvas class="trama trama-figura trama-menor" data-trama="lineas" data-fuente="corredores" aria-hidden="true"></canvas>
+      <div class="sec-cab">
+        <h2>Banda del color del evento</h2>
+        <p class="intro">Redefine la paleta: lo de dentro se adapta solo.</p>
+      </div>
+      <div class="deportes">
+        <article class="dep">
+          <div><h3>Torneo de pádel</h3><p class="dep-caso">Americanos, opens y ligas de club</p></div>
+          <div>
+            <div class="dep-piezas">
+              <a href="#catalogo">Medalla puzzle por parejas</a>
+              <a href="#catalogo">Trofeo</a>
+              <a href="#catalogo">Carta coleccionable</a>
+              <a href="#catalogo">Periódico del torneo</a>
+            </div>
+            <p class="dep-por">El pádel se juega en pareja y la medalla también: cada mitad encaja con la del compañero.</p>
+          </div>
+          <div><button type="button" class="btn">Añadir estas 4 piezas</button></div>
+        </article>
+        <article class="dep">
+          <div><h3>Carrera popular o trail</h3><p class="dep-caso">5K, 10K, San Silvestre y montaña</p></div>
+          <div>
+            <div class="dep-piezas">
+              <a href="#catalogo">Medalla con relieve</a>
+              <a href="#catalogo">Guía del evento</a>
+              <a href="#catalogo">Microsite</a>
+              <a href="#catalogo">Vídeo mapa</a>
+            </div>
+            <p class="dep-por">El recorrido es lo que cada corredor recuerda con las piernas. Va en relieve en la medalla y animado en el vídeo.</p>
+          </div>
+          <div><button type="button" class="btn">Añadir estas 4 piezas</button></div>
+        </article>
+      </div>
+    </div>
+    <div class="trama-borde" aria-hidden="true"></div>
+  </section>
+
+  <!-- Tabla -->
+  <section class="sec" id="tabla">
+    <div class="wrap">
+      <div class="sec-cab">
+        <h2>Tabla</h2>
+        <p class="intro">Filete fuerte arriba y fino entre filas.</p>
+      </div>
+      <div class="tabla-caja">
+        <table class="eventos">
+          <thead>
+            <tr><th scope="col">Fecha</th><th scope="col">Evento</th><th scope="col">Deporte</th><th scope="col">Participantes</th><th scope="col">Piezas</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="fecha">[MES Y AÑO]</td><th scope="row">Open de primavera (ejemplo)</th><td>Pádel</td><td class="num">48 parejas</td><td>Medalla puzzle por parejas, trofeo, periódico del torneo</td></tr>
+            <tr><td class="fecha">[MES Y AÑO]</td><th scope="row">Competición de otoño (ejemplo)</th><td>CrossFit</td><td class="num">80 atletas</td><td>Medalla con NFC, llavero, Hall of Fame</td></tr>
+            <tr><td class="fecha">[MES Y AÑO]</td><th scope="row">10K nocturno (ejemplo)</th><td>Carrera</td><td class="num">350 corredores</td><td>Medalla nocturna con recorrido en relieve, vídeo mapa, guía del evento</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Banda de contraste -->
+  <section class="sec sec-banda" id="banda">
+    <div class="wrap">
+      <div class="sec-cab">
+        <h2>Banda de contraste</h2>
+        <p class="intro">Negra en la versión clara. Un escalón más clara que el fondo en la oscura.</p>
+      </div>
+      <ol class="pasos">
+        <li class="paso"><span class="num">1</span><h3>Nos cuentas el evento</h3><p>Deporte, fecha, participantes y categorías.</p></li>
+        <li class="paso"><span class="num">2</span><h3>Eliges las piezas</h3><p>Partes del catálogo y lo ajustas.</p></li>
+        <li class="paso"><span class="num">3</span><h3>Fabricamos para ese día</h3><p>Con el nombre, la edición y las categorías de tu evento.</p></li>
+        <li class="paso"><span class="num">4</span><h3>El evento sigue después</h3><p>Hasta la siguiente edición.</p></li>
+      </ol>
+    </div>
+    <div class="trama-borde" aria-hidden="true"></div>
+  </section>
+
+  <!-- Datos con fuente -->
+  <section class="sec" id="datos">
+    <div class="wrap">
+      <div class="sec-cab">
+        <h2>Datos con fuente</h2>
+        <p class="intro">La cifra, lo que significa y de dónde sale.</p>
+      </div>
+      <div class="datos">
+        <article class="dato">
+          <p class="dato-cifra">5,5 → 3,2<small>dolor sobre 7, en la meta y meses después</small></p>
+          <div class="dato-txt">
+            <h3>El recuerdo se reescribe con los meses</h3>
+            <p>62 maratonianos puntuaron su dolor al acabar y otra vez entre tres y seis meses más tarde. Lo recordaban bastante menor.</p>
+          </div>
+          <p class="dato-fuente">Bąbel, <cite>Memory</cite>, 2015, resumido por el Research Digest de la British Psychological Society. 62 corredores. <a href="https://www.bps.org.uk/research-digest/marathon-runners-forget-how-painful-it-was" rel="noopener">Ver el resumen</a></p>
+        </article>
+        <article class="dato">
+          <p class="dato-cifra">57 %<small>de los corredores encuestados</small></p>
+          <div class="dato-txt">
+            <h3>Los participantes piden algo más que la camiseta</h3>
+            <p>Es la parte que querría que las carreras ofrecieran algo distinto a la camiseta de finisher.</p>
+          </div>
+          <p class="dato-fuente">Running USA, Global Runner Survey 2022. Más de 5.500 corredores de Norteamérica. <a href="https://www.runningusa.org/?p=13865" rel="noopener">Ver la encuesta</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Formulario -->
+  <section class="sec" id="formulario">
+    <div class="wrap contacto-grid">
+      <div class="contacto-txt">
+        <h2>Formulario</h2>
+        <p class="intro">Campos de 48 px de alto con filete de tinta.</p>
+        <div class="resumen">
+          <h3>Tu selección</h3>
+          <ul>
+            <li>Medalla con relieve<button type="button" aria-label="Quitar la medalla con relieve">×</button></li>
+            <li>Trofeo<button type="button" aria-label="Quitar el trofeo">×</button></li>
+          </ul>
+        </div>
+        <p class="nota">Las piezas elegidas se pueden quitar desde aquí.</p>
+      </div>
+
+      <form class="form" action="#formulario" method="post" id="ds-form">
+        <div class="campo"><label for="f-nombre">Tu nombre</label><input id="f-nombre" name="nombre" type="text" autocomplete="name"></div>
+        <div class="campo"><label for="f-entidad">Club o entidad <small>(opcional)</small></label><input id="f-entidad" name="entidad" type="text" autocomplete="organization"></div>
+        <div class="campo"><label for="f-deporte">Deporte</label>
+          <select id="f-deporte" name="deporte">
+            <option>Pádel</option>
+            <option>CrossFit o carrera híbrida</option>
+            <option>Carrera o trail</option>
+            <option>Fútbol</option>
+            <option>Otro deporte</option>
+          </select>
+        </div>
+        <div class="campo"><label for="f-participantes">Participantes <small>(aproximado)</small></label><input id="f-participantes" name="participantes" type="number" min="1" inputmode="numeric"></div>
+        <div class="campo ancho"><label for="f-mensaje">Qué más debemos saber <small>(opcional)</small></label><textarea id="f-mensaje" name="mensaje"></textarea></div>
+        <label class="acepto" for="f-acepto"><input id="f-acepto" name="acepto" type="checkbox"><span>Acepto que Triglory use estos datos para responder a mi solicitud.</span></label>
+        <div class="form-pie"><button type="submit" class="btn btn-primary">Enviar y pedir propuesta</button></div>
+        <div class="form-ok">
+          <p><strong>Respuesta del formulario.</strong> Esto es lo que se mandaría:</p>
+          <dl><dt>Nombre</dt><dd>Ana</dd><dt>Deporte</dt><dd>Pádel</dd></dl>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Ventanas -->
+  <section class="sec" id="ventanas">
+    <div class="wrap">
+      <div class="sec-cab">
+        <h2>Ventanas</h2>
+        <p class="intro">El personalizador va siempre en oscuro, como la placa.</p>
+      </div>
+      <div class="ds-fila">
+        <button type="button" class="btn btn-primary" data-abre="taller">Abrir el personalizador</button>
+        <button type="button" class="btn" data-abre="propuestas">Abrir las propuestas</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Iconos -->
+  <section class="sec" id="iconos">
+    <div class="wrap">
+      <div class="sec-cab">
+        <h2>Dibujos de las piezas</h2>
+        <p class="intro">A línea, como la vista previa de un laminador.</p>
+      </div>
+      <div class="ds-grupo"><h3>Catálogo y opciones</h3><div class="ds-iconos" id="ds-iconos-d"></div></div>
+      <div class="ds-grupo"><h3>Tipos del personalizador</h3><div class="ds-iconos ds-iconos-t" id="ds-iconos-t"></div></div>
+    </div>
+  </section>
+
+  <!-- Materiales -->
+  <section class="sec" id="materiales">
+    <div class="wrap">
+      <div class="sec-cab">
+        <h2>Filamentos y metales</h2>
+        <p class="intro">Los colores con los que se fabrican las piezas.</p>
+      </div>
+      <div class="ds-grupo"><h3>Filamentos</h3><div class="ds-muestras" id="ds-filamentos"></div></div>
+      <div class="ds-grupo">
+        <h3>Puestos</h3>
+        <div class="taller-puestos ds-puestos">
+          <button type="button" class="puesto" aria-pressed="true"><i class="metal-oro">1</i><span><b>Primero</b><small>Oro</small></span></button>
+          <button type="button" class="puesto" aria-pressed="false"><i class="metal-plata">2</i><span><b>Segundo</b><small>Plata</small></span></button>
+          <button type="button" class="puesto" aria-pressed="false"><i class="metal-bronce">3</i><span><b>Tercero</b><small>Bronce</small></span></button>
+        </div>
+        <div class="ds-muestras ds-aire" id="ds-puestos"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Triglory, inicio"><b>Triglory</b></a>
+    <nav aria-label="Pie">
+      <a href="#version">Versión</a>
+      <a href="#color">Color</a>
+      <a href="#letra">Letra</a>
+      <a href="#logo">Logo</a>
+      <a href="#componentes">Componentes</a>
+      <a href="#iconos">Dibujos</a>
+      <a href="#materiales">Materiales</a>
+    </nav>
+    <p>Sistema de diseño de Triglory. Los criterios están en <code>docs/principios.md</code>.</p>
+  </div>
+</footer>
+
+<!-- Personalizador -->
+<dialog class="taller" id="taller" aria-labelledby="taller-titulo" data-paso="tipo">
+  <div class="taller-cab">
+    <h2 id="taller-titulo">Personaliza tu medalla</h2>
+    <button type="button" class="btn" data-cierra>Cerrar</button>
+  </div>
+  <div class="taller-cuerpo">
+    <div class="taller-vista">
+      <div class="visor"><div class="modelo var-a" id="taller-modelo"></div></div>
+      <p class="taller-ficha">86 × 88 mm · Relieve en 5 alturas · Con tu nombre</p>
+      <div class="taller-logo">
+        <div class="perso-logo-acc">
+          <label class="btn" for="taller-logo-in">Subir tu logo</label>
+          <input class="vh" type="file" id="taller-logo-in" accept="image/png,image/svg+xml,image/jpeg,image/webp">
+        </div>
+      </div>
+    </div>
+    <div class="taller-panel">
+      <div class="taller-pasos" id="taller-pasos" role="tablist" aria-label="Pasos de la personalización"></div>
+      <div class="taller-paso" id="paso-tipo" role="tabpanel" aria-labelledby="tab-tipo">
+        <div class="pegatinas" id="taller-tipos" role="radiogroup" aria-labelledby="taller-titulo"></div>
+      </div>
+      <div class="taller-paso" id="paso-opciones" role="tabpanel" aria-labelledby="tab-opciones" hidden>
+        <p class="nota">Se suman al tipo que has elegido y se combinan entre sí.</p>
+        <div class="taller-ops">
+          <label class="opcion is-on"><input type="checkbox" checked><svg class="dib" aria-hidden="true"><use href="#d-nfc"/></svg><span><b>NFC</b><small>Acercas el móvil y se abre la página del evento.</small></span></label>
+          <label class="opcion"><input type="checkbox"><svg class="dib" aria-hidden="true"><use href="#d-puzzle"/></svg><span><b>Puzzle por parejas</b><small>Dos mitades que encajan con la de tu pareja.</small></span></label>
+          <label class="opcion"><input type="checkbox"><svg class="dib" aria-hidden="true"><use href="#d-spinner"/></svg><span><b>Spinner</b><small>El disco central gira dentro del aro.</small></span></label>
+        </div>
+      </div>
+      <div class="taller-paso" id="paso-puesto" role="tabpanel" aria-labelledby="tab-puesto" hidden>
+        <p class="nota">Cada pieza lleva su competición y el puesto. Elige una pieza, o todas, y después el puesto.</p>
+        <div class="taller-destinos" id="taller-subs" role="group" aria-label="Qué pieza"></div>
+        <div class="taller-puestos" role="group" aria-label="Puesto">
+          <button type="button" class="puesto" aria-pressed="true"><i class="metal-oro">1</i><span><b>Primero</b><small>Oro</small></span></button>
+          <button type="button" class="puesto" aria-pressed="false"><i class="metal-plata">2</i><span><b>Segundo</b><small>Plata</small></span></button>
+          <button type="button" class="puesto" aria-pressed="false"><i class="metal-bronce">3</i><span><b>Tercero</b><small>Bronce</small></span></button>
+        </div>
+      </div>
+      <div class="taller-paso" id="paso-colores" role="tabpanel" aria-labelledby="tab-colores" hidden>
+        <div class="taller-modo" role="group" aria-label="Cómo elegir los colores">
+          <button type="button" aria-pressed="true">Por color</button>
+          <button type="button" aria-pressed="false">Pieza a pieza</button>
+        </div>
+        <div class="taller-destinos" id="taller-destinos" role="group" aria-label="Qué se colorea"></div>
+        <div class="paleta" id="taller-paleta" role="group" aria-label="Colores de filamento"></div>
+        <p class="nota">Elige qué colorear y después el color.</p>
+      </div>
+    </div>
+  </div>
+  <div class="taller-pie">
+    <div class="taller-pro">
+      <p><b>¿Prefieres no diseñarla?</b> La diseñamos nosotros para tu evento, sin coste añadido.</p>
+      <button type="button" class="btn">Pedir diseño profesional</button>
+    </div>
+    <div class="taller-nav">
+      <button type="button" class="btn btn-llano" id="taller-atras">Atrás</button>
+      <button type="button" class="btn btn-primary" id="taller-sig">Siguiente</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Propuestas -->
+<dialog class="propuestas" id="propuestas" aria-labelledby="prop-titulo">
+  <div class="prop-cab"><h2 id="prop-titulo">Llavero</h2><button type="button" class="btn" data-cierra>Cerrar</button></div>
+  <p class="muestra"><strong class="lbl">Modelos de muestra</strong><span>El dibujo de la pieza apilado en capas, como sale de la impresora.</span></p>
+  <ul class="prop-lista" id="prop-lista"></ul>
+  <div class="prop-pie">
+    <label class="prop-giro" for="prop-giro">Girar los modelos <input type="range" id="prop-giro" min="-180" max="180" step="1" value="32"></label>
+    <button type="button" class="btn btn-primary" data-cierra>Añadir a mi evento</button>
+  </div>
+</dialog>
+
+<!-- Bandeja -->
+<div class="bandeja" id="bandeja" role="region" aria-label="Piezas elegidas para tu evento" hidden>
+  <div class="wrap">
+    <p class="bandeja-txt"><span class="bandeja-n">2 piezas</span><span class="bandeja-lista">Medalla con relieve, trofeo</span></p>
+    <div class="bandeja-acc">
+      <button type="button" class="btn btn-llano" id="ds-bandeja-vaciar">Vaciar</button>
+      <a class="btn btn-primary" href="#formulario">Pedir propuesta</a>
+    </div>
+  </div>
+</div>
+
+<script src="../tokens/materiales.js"></script>
+<script src="../tramas/datos.js"></script>
+<script src="../tramas/trama.js"></script>
+<script src="../logo/motor.js"></script>
+<script src="../logo/logo.js"></script>
+<script src="docs.js"></script>
+</body>
+</html>

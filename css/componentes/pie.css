@@ -1,0 +1,6 @@
+/* Triglory · pie */
+
+.pie { border-top: 2px solid var(--ink); padding-block: 2rem 2.5rem; font-size: var(--t-sm); }
+.pie .wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem 2rem; }
+.pie nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; }
+.pie p { color: var(--muted); }

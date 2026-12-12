@@ -1,0 +1,10 @@
+{
+  "name": "triglory-design-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sistema de diseño de Triglory",
+  "scripts": {
+    "favicon": "node logo/favicon.mjs",
+    "iconos": "node iconos/genera.mjs"
+  }
+}

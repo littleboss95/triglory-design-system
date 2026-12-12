@@ -1,0 +1,67 @@
+/* Triglory · página de referencia
+   Solo lo que esta página necesita para enseñar el sistema y que el sistema no trae. No forma parte de él. */
+
+code { font-family: inherit; font-size: 0.94em; font-weight: 600; padding: 0.05em 0.35em; background: var(--sunk); border-radius: var(--r-s); }
+
+.ds-aire { margin-top: 1.25rem; }
+.ds-controles { display: flex; flex-wrap: wrap; align-items: end; gap: 1.25rem 2.5rem; }
+.ds-controles .lbl { margin-bottom: 0.5rem; }
+.ds-controles .campo { min-width: 15rem; }
+.ds-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.5rem; }
+
+/* Un bloque dentro de una sección: titular con filete fuerte debajo */
+.ds-grupo { margin-top: 2.5rem; }
+.ds-grupo > h3 { padding-bottom: 0.7rem; margin-bottom: 1.1rem; border-bottom: 2px solid var(--ink); }
+#ds-colores > .ds-grupo:first-child { margin-top: 0; }
+.ds-grupo .eventos { border-top: 0; }   /* el filete ya lo pone el titular */
+
+/* Muestras de color */
+.ds-muestras { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.9rem 1.25rem; }
+.ds-muestra { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: center; gap: 0.75rem; font-size: var(--t-sm); line-height: 1.3; }
+.ds-muestra i { width: 48px; height: 48px; border-radius: var(--r-s); border: 1px solid var(--line); background: var(--c); }
+.ds-muestra i.metal { background: linear-gradient(135deg, #fff 0%, var(--c) 34%, var(--c) 58%, color-mix(in srgb, var(--c) 55%, #000) 100%); }
+.ds-muestra b { display: block; }
+.ds-muestra small { display: block; font-size: var(--t-xs); color: var(--muted); }
+
+/* Escala de letra */
+.ds-escala { border-top: 2px solid var(--ink); }
+.ds-escala > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); align-items: baseline; gap: 0.5rem 1.5rem; padding-block: 1rem; border-bottom: 1px solid var(--line); }
+.ds-escala .lbl { color: var(--muted); text-transform: none; letter-spacing: 0; }
+.ds-escala .lbl small { display: block; font-weight: 400; }
+
+/* Radios */
+.ds-radio { display: grid; gap: 0.15rem; min-width: 15rem; padding: 0.9rem 1.1rem; border: 1px solid var(--ink); font-size: var(--t-sm); }
+.ds-radio small { font-size: var(--t-xs); color: var(--muted); }
+
+/* Logo */
+.ds-medallas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.75rem, 1.6vw, 1.25rem); }
+.ds-medallas figure { display: grid; justify-items: center; gap: 0.9rem; margin: 0; padding: 1.75rem 1rem 1.25rem; background: var(--card); border-radius: var(--r-m); color: var(--ink); }
+.ds-medallas svg { width: min(100%, 150px); height: auto; overflow: visible; }
+.ds-medallas figcaption { font-size: var(--t-sm); font-weight: 700; text-align: center; }
+.ds-medallas figcaption small { display: block; font-size: var(--t-xs); font-weight: 400; color: var(--muted); }
+.ds-logos-fila { align-items: end; gap: 1.5rem 3rem; }
+.ds-m60 .marca-tg { height: 60px; }
+.ds-m42 .marca-tg { height: 42px; }
+.ds-m28 .marca-tg { height: 28px; }
+
+/* Controles de la placa fuera de ella */
+.ds-en-placa { padding: 1.25rem; background: var(--plate-bg); color: var(--plate-ink); border: 1px solid var(--plate-line); border-radius: var(--r-m); }
+.ds-en-placa :focus-visible { outline-color: var(--plate-ink); }
+
+/* Dibujos */
+.ds-iconos { --fig-paper: var(--card); display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 0.75rem; }
+.ds-iconos figure { display: grid; justify-items: center; gap: 0.5rem; margin: 0; padding: 1rem 0.5rem 0.8rem; background: var(--card); border-radius: var(--r-m); }
+.ds-iconos .dib { width: 88px; height: 88px; }
+.ds-iconos figcaption { font-size: var(--t-xs); color: var(--muted); }
+.ds-iconos-t svg { width: 88px; height: 88px; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+
+.ds-puestos { max-width: 44rem; }
+
+@media (max-width: 620px) {
+  .ds-medallas { grid-template-columns: minmax(0, 1fr); }
+  .ds-escala > div { grid-template-columns: minmax(0, 1fr); }
+  .taller-puestos { grid-template-columns: minmax(0, 1fr); }
+  /* Aquí el personalizador enseña sus cuatro pasos a la vez (en la web cada pieza tiene tres): en dos filas */
+  .taller-pasos { flex-wrap: wrap; }
+  .taller-pasos button { flex: 1 1 40%; }
+}

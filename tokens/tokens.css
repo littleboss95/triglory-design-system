@@ -1,0 +1,151 @@
+/* Triglory · tokens
+   Dos paletas de base y cinco acentos intercambiables. La versión se elige con
+   data-theme ("claro" | "oscuro") y data-accent ("lima" | "azul" | "violeta" | "pervinca" | "pera") en <html>.
+   Los tonos que acompañan a cada acento (texto, filete, brillo) conservan su matiz: solo cambia la luz,
+   lo justo para llegar al contraste.
+
+   Paleta clara «Blanco»: fondo blanco y tinta casi negra, como un dorsal.
+   Paleta oscura «Caucho»: el negro del suelo de caucho de un box, con texto casi blanco encima. */
+
+:root {
+  /* Tipografía: Besley para titulares y números (una Clarendon, la letra de las placas
+     de trofeo y de los programas de torneo) y Libre Franklin para todo lo demás. */
+  --f-display: "Besley", Rockwell, Georgia, serif;
+  --f-body: "Libre Franklin", "Franklin Gothic Medium", "Helvetica Neue", sans-serif;
+
+  --t-xs: 0.8125rem;   /* 13 */
+  --t-sm: 0.9375rem;   /* 15 */
+  --t-base: 1.0625rem; /* 17 */
+  --t-md: 1.3125rem;   /* 21 */
+  --t-lg: 1.75rem;     /* 28 */
+  --t-xl: clamp(2rem, 1.4rem + 2.4vw, 2.75rem);
+  --t-hero: clamp(2.5rem, 1.3rem + 5vw, 4.4rem);
+
+  --measure: 62ch;
+  --wrap: 1240px;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --section: clamp(3.5rem, 2rem + 6vw, 6.5rem);
+
+  /* Redondez mínima: un radio para lo que se pulsa o se rellena y otro para los recuadros */
+  --r-s: 6px;
+  --r-m: 10px;
+
+  /* Paleta clara «Blanco» (por defecto) */
+  --bg: #ffffff;
+  --surface: #f5f5f3;
+  --sunk: #eaebe8;
+  --ink: #101312;
+  --muted: #4b5450;
+  --line: #c9cdc8;
+
+  /* Placa del hero: siempre oscura, para que la pieza se vea igual en las cuatro versiones */
+  --plate-bg: #101312;
+  --plate-ink: #eef0ec;
+  --plate-muted: #aab3ad;
+  --plate-line: #353c38;
+
+  /* Relleno de las tarjetas del catálogo, como la ficha de producto de una tienda de deporte */
+  --card: #eff0ee;
+
+  /* Banda de contraste («Cuatro selecciones»): en la clara, el negro de la placa del hero */
+  --band-bg: #101312;
+  --band-surface: #181b1a;
+  --band-sunk: #222624;
+  --band-ink: #ecefe9;
+  --band-muted: #9aa39f;
+  --band-line: #343a37;
+
+  /* La noche del dibujo de la medalla nocturna: oscura en las cuatro versiones */
+  --fig-night: #101312;
+
+  /* Acento lima (por defecto) */
+  --accent: #d1ff00;
+  --on-accent: #101312;
+  --accent-ink: #465600;   /* el acento cuando hace de texto sobre el fondo */
+  --glow: #d1ff00;         /* detalles que brillan a oscuras */
+  --band-accent-ink: #d1ff00;  /* el acento como texto dentro de la banda de contraste */
+  /* Banda del acento («Cómo trabajamos»): texto secundario y filetes sobre el acento */
+  --accent-muted: #3a4410;
+  --accent-line: #93b300;
+
+  color-scheme: light;
+}
+
+/* Paleta oscura «Caucho» */
+:root[data-theme="oscuro"] {
+  --bg: #0d0f0e;
+  --surface: #151817;
+  --sunk: #1d211f;
+  --ink: #ecefe9;
+  --muted: #9aa39f;
+  --line: #2b302e;
+
+  --plate-bg: #151817;
+  --plate-ink: #ecefe9;
+  --plate-muted: #9aa39f;
+  --plate-line: #2f3532;
+
+  --card: #1a1d1c;
+
+  /* En la oscura la banda de contraste es un escalón más clara que el fondo */
+  --band-bg: #1a1d1c;
+  --band-surface: #202423;
+  --band-sunk: #272b29;
+  --band-line: #353b38;
+
+  color-scheme: dark;
+}
+
+/* Acento azul */
+:root[data-accent="azul"] {
+  --accent: #0637d6;
+  --on-accent: #ffffff;
+  --accent-ink: #0637d6;
+  --glow: #8fa8ff;
+  --band-accent-ink: #8fa8ff;
+  --accent-muted: #d4ddff;
+  --accent-line: #5d7de4;
+}
+
+/* Acento violeta (#612aeb): oscuro, como el azul. Lleva blanco encima y sirve tal cual de texto en la
+   clara (6,9:1). Sobre negro hace falta aclararlo: #8e81ff, el mismo violeta con más luz. */
+:root[data-accent="violeta"] {
+  --accent: #612aeb;
+  --on-accent: #ffffff;
+  --accent-ink: #612aeb;
+  --glow: #8e81ff;
+  --band-accent-ink: #8e81ff;
+  --accent-muted: #cfcfff;
+  --accent-line: #734eff;
+}
+
+/* Acento pervinca (#8fa8ff): claro, como la lima. Lleva tinta encima y sirve tal cual de texto en la
+   oscura. Sobre blanco no se lee (2,3:1): el texto usa #4f64b4, la misma pervinca con menos luz. */
+:root[data-accent="pervinca"] {
+  --accent: #8fa8ff;
+  --on-accent: #101312;
+  --accent-ink: #4f64b4;
+  --glow: #8fa8ff;
+  --band-accent-ink: #8fa8ff;
+  --accent-muted: #2a3885;
+  --accent-line: #748ce0;
+}
+
+/* Acento pera (#cdd620): claro, como la lima. Sobre blanco el texto usa #686d00, la misma pera
+   con menos luz. */
+:root[data-accent="pera"] {
+  --accent: #cdd620;
+  --on-accent: #101312;
+  --accent-ink: #686d00;
+  --glow: #cdd620;
+  --band-accent-ink: #cdd620;
+  --accent-muted: #565a00;
+  --accent-line: #aeb500;
+}
+
+/* El acento como texto necesita su propio tono en fondo oscuro */
+:root[data-theme="oscuro"][data-accent="lima"] { --accent-ink: #d1ff00; }
+:root[data-theme="oscuro"][data-accent="azul"] { --accent-ink: #8fa8ff; }
+:root[data-theme="oscuro"][data-accent="violeta"] { --accent-ink: #8e81ff; }
+:root[data-theme="oscuro"][data-accent="pervinca"] { --accent-ink: #8fa8ff; }
+:root[data-theme="oscuro"][data-accent="pera"] { --accent-ink: #cdd620; }

@@ -1,0 +1,10 @@
+/* Triglory · tabla de eventos y aviso de muestra */
+
+.muestra { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.9rem; padding: 0.8rem 1rem; margin-bottom: 1.25rem; border: 1.5px dashed var(--ink); font-size: var(--t-sm); }
+.tabla-caja { overflow-x: auto; }
+.eventos { width: 100%; min-width: 720px; border-collapse: collapse; border-top: 2px solid var(--ink); font-size: var(--t-sm); }
+.eventos th, .eventos td { text-align: left; vertical-align: top; padding: 0.9rem 1rem 0.9rem 0; border-bottom: 1px solid var(--line); }
+.eventos thead th { font-size: var(--t-xs); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.eventos tbody th { font-family: var(--f-display); font-weight: 700; font-size: var(--t-base); }
+.eventos td.fecha { font-size: var(--t-xs); white-space: nowrap; padding-top: 1.05rem; }
+.eventos .num { white-space: nowrap; }

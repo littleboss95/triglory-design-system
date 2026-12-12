@@ -1,0 +1,50 @@
+/* Triglory · adaptación
+   Cortes a 1020, 860, 620 y 460 px, y menos movimiento para quien lo pide. Va la última */
+
+@media (max-width: 1020px) {
+  .piezas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pieza-ancha { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .opciones-lista { grid-template-columns: minmax(0, 1fr); }
+  .pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2rem; }
+  .dep, .dato { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  .dep > :last-child, .dato > :last-child { grid-column: 2; }
+  .dep .btn { width: auto; }
+}
+@media (max-width: 860px) {
+  .hero-grid, .contacto-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-txt { padding-top: 0; }
+  .hero-lead, .contacto-txt .intro { max-width: var(--measure); }
+  .nav a:not(.btn):not(.nav-cat) { display: none; }
+}
+@media (max-width: 620px) {
+  .piezas, .pasos, .form, .pieza-ancha, .prop-lista { grid-template-columns: minmax(0, 1fr); }
+  .opciones { border-left: 0; border-top: 1px solid var(--line); }
+  .dep, .dato { grid-template-columns: minmax(0, 1fr); }
+  .dep > :last-child, .dato > :last-child { grid-column: auto; }
+  .dep .btn { width: 100%; }
+  .bandeja-lista { display: none; }
+  .bandeja .btn-llano { display: none; }
+  .nav .btn { padding-inline: 0.9rem; }
+  .visor { aspect-ratio: 3 / 2; }
+  .modelo { width: 44%; }
+  .taller-cuerpo { grid-template-columns: minmax(0, 1fr); }
+  .taller-vista { position: static; }
+  .taller-vista .visor { aspect-ratio: 3 / 2; }
+  .pegatina { min-height: 11.5rem; padding: 0.9rem; }
+  .pegatina:nth-child(4n + 1) { padding-inline: 1.2rem; }
+  .pegatina svg { width: 64px; height: 64px; }
+  .pegatina b { font-size: var(--t-base); }
+  .pegatina:nth-child(4n + 2) { padding-right: 0.9rem; }
+  .taller-pro p { max-width: none; }
+  .taller-nav { width: 100%; justify-content: space-between; }
+}
+@media (max-width: 460px) {
+  .nav .nav-cat { display: none; }
+  .marca { font-size: var(--t-base); }
+  .nav .btn { padding-inline: 0.7rem; white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .tinte:hover { transform: none; }
+  .btn, .pick { transition: none; }
+}

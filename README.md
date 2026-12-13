@@ -55,7 +55,7 @@ No hay nada que compilar. Los guiones son clásicos (sin módulos) para que la p
 
 - **Principal, negro** (`#101312`): el texto sobre blanco, la placa y la banda de contraste.
 - **Secundario, pervinca** (`#8fa8ff`, `--accent`): el color del evento, donde el visitante actúa.
-- **Terciario, lima** (`#d1ff00`, `--tertiary`): solo detalles concretos, como la cinta de la medalla en la web (`--cinta`) o el segundo color de la portada del folleto. No cambia con la versión y va poco.
+- **Terciario, lima** (`#d1ff00`, `--tertiary`): solo detalles concretos, como el segundo color de la portada del folleto. La cinta de la medalla de la web es negra (`--cinta`) con la raya fina en blanco (`--sobre-cinta`). No cambia con la versión y va poco.
 
 ## El nombre y Jost
 

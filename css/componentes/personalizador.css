@@ -112,4 +112,6 @@
 .taller-pro p { max-width: 34ch; }
 .taller-pro .btn, .taller-nav .btn { min-height: 44px; padding-block: 0.5rem; }
 .taller-nav { display: flex; align-items: center; gap: 0.5rem 1rem; margin-left: auto; }
+/* Las flechas de los dos botones solo se ven en el móvil (adaptacion.css), donde el texto se esconde */
+.taller-ico { display: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .taller :focus-visible { outline-color: var(--ink); }

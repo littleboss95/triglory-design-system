@@ -14,7 +14,7 @@ Lo que ya está decidido, lo que sigue a prueba y lo que no está en este reposi
 - **Tres colores de marca.** Negro de principal, pervinca de secundario y lima de terciario.
 - **Negro** (`#101312`): la tinta sobre blanco, la placa y la banda de contraste.
 - **Pervinca** (`#8fa8ff`): el color del evento (`--accent`). Sobre blanco, cuando hace de texto, baja de luz hasta `#4f64b4`.
-- **Lima** (`#d1ff00`, `--tertiary`): solo detalles concretos, como la cinta de la medalla en la web o el segundo color de la portada del folleto. No cambia con la versión y va poco.
+- **Lima** (`#d1ff00`, `--tertiary`): solo detalles concretos, como el segundo color de la portada del folleto. La cinta de la medalla de la web es negra con la raya fina en blanco. No cambia con la versión y va poco.
 - **Fondo blanco.** Blanco puro (`#ffffff`), no blanco roto. La tinta es casi negra (`#101312`), como un dorsal.
 - **El color del evento aparece donde el visitante actúa.** Elegir piezas, pedir propuesta y la palabra subrayada del titular. El resto es tinta sobre blanco.
 - **Cada color lleva sus acompañantes.** Texto encima (`--on-accent`), el color como texto (`--accent-ink`), texto de apoyo y filetes sobre él. Conservan el matiz y solo cambian de luz, lo justo para llegar al contraste.

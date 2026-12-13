@@ -16,7 +16,7 @@
 .placa :focus-visible { outline-color: var(--plate-ink); }
 .medalla { display: block; width: min(100%, 330px); height: auto; margin-inline: auto; }
 .medalla text { font-family: var(--f-display); font-weight: 800; fill: var(--on-accent); text-transform: uppercase; }
-/* La cinta, en el color terciario (--cinta, lima) con la raya en negro. La tira de detrás, con menos luz,
+/* La cinta, en negro (--cinta) con la raya fina en blanco (--sobre-cinta). La tira de detrás, con menos luz,
    como la del modelo 3D */
 .m-cinta-a { fill: var(--cinta); }
 .m-cinta-b { fill: color-mix(in srgb, var(--cinta) 72%, #000); }
@@ -29,9 +29,13 @@
 .m-motivo .lleno { fill: var(--on-accent); stroke: none; }
 #m-inf { font-size: 17px; letter-spacing: 0.2em; }
 /* Medalla 3D (js/medalla3d.js): ocupa el ancho de la placa y llega a su borde de arriba,
-   para que la cinta salga del marco. Si no hay WebGL se queda el SVG de arriba. */
-.m3d { margin: calc(-1 * var(--placa-pad)) calc(-1 * var(--placa-pad)) 0; aspect-ratio: 20 / 19; max-height: 460px; }
-.m3d canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+   para que la cinta salga del marco. Si no hay WebGL se queda el SVG de arriba.
+   Mientras llega, la foto de la medalla en reposo (.m3d-foto), con el mismo encuadre que la cámara: el alto del
+   marco y centrada (la cámara abarca siempre el mismo alto; si el marco es más ancho, sobra a los lados). El
+   lienzo se pinta encima y la foto se quita con su primer cuadro. */
+.m3d { position: relative; margin: calc(-1 * var(--placa-pad)) calc(-1 * var(--placa-pad)) 0; aspect-ratio: 20 / 19; max-height: 460px; }
+.m3d-foto { position: absolute; top: 0; left: 50%; width: auto; max-width: none; height: 100%; transform: translateX(-50%); pointer-events: none; }
+.m3d canvas { position: relative; display: block; width: 100%; height: 100%; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .m3d canvas.sobre { cursor: grab; }
 .m3d canvas.agarrada { cursor: grabbing; }
 .con-3d .medalla { display: none; }

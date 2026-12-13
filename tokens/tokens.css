@@ -79,14 +79,14 @@
   --accent-muted: #2a3885;
   --accent-line: #748ce0;
 
-  /* Color terciario: lima. Solo para detalles concretos, sin abusar: la cinta de la medalla en la web y el
-     segundo color de la portada del folleto. No cambia con la versión */
+  /* Color terciario: lima. Solo para detalles concretos, sin abusar: el segundo color de la portada del folleto.
+     No cambia con la versión */
   --tertiary: #d1ff00;
   --on-tertiary: #101312;
   --tertiary-ink: #465600;   /* la lima cuando hace de texto sobre blanco */
-  /* La cinta de la medalla (el dibujo de la placa y el modelo 3D de la web): lima con la raya en negro */
-  --cinta: var(--tertiary);
-  --sobre-cinta: var(--on-tertiary);
+  /* La cinta de la medalla (el dibujo de la placa y el modelo 3D de la web): negra con la raya fina en blanco */
+  --cinta: var(--on-tertiary);
+  --sobre-cinta: #ffffff;
 
   color-scheme: light;
 }

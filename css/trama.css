@@ -66,15 +66,18 @@
 /* Catálogo: cada pieza gira sobre su tarjeta, sin recuadro. La tinta es la del acento donde se lee (el azul o
    el violeta en la clara; en la oscura, el acento o su tono aclarado); en la clara con un acento claro (lima,
    pervinca, pera), que no se lee sobre gris, la tinta negra. En una pieza elegida, la del texto de la tarjeta.
-   El lienzo se ajusta solo al hueco (tramado() con `caja`); el dibujo a línea se ve en el centro hasta que el
-   modelo se pinta. */
+   El lienzo se ajusta solo al hueco (tramado() con `caja`). Con guiones (la clase js de <html>) el hueco tiene su
+   tamaño desde el principio y el dibujo a línea no se enseña: el modelo entra fundido cuando pinta su primer
+   cuadro. El dibujo a línea vuelve sin 3D (sin-3d en <html>) o si el modelo de esa pieza falla (sin-trama). */
 :root { --tinta-pieza: var(--ink); }
 :root[data-accent="azul"], :root[data-accent="violeta"], :root[data-theme="oscuro"] { --tinta-pieza: var(--accent-ink); }
-.pieza-top.con-modelo { display: grid; place-items: center; width: 160px; height: 160px; }
+.pieza-top.con-modelo, .js:not(.sin-3d) .pieza-top:not(.sin-trama) { display: grid; place-items: center; width: 160px; height: 160px; }
 .pieza-top.con-modelo > * { grid-area: 1 / 1; }
-.dib-trama { image-rendering: pixelated; pointer-events: none; color: var(--tinta-pieza); }
+.dib-trama { image-rendering: pixelated; pointer-events: none; color: var(--tinta-pieza); opacity: 0; }
 .pieza.is-on .dib-trama { color: var(--on-accent); }
-.pieza-top.con-trama > .dib { visibility: hidden; }
+.pieza-top.con-trama > .dib, .js:not(.sin-3d) .pieza-top:not(.sin-trama) > .dib { visibility: hidden; }
+.pieza-top.con-trama > .dib-trama { opacity: 1; transition: opacity 0.5s ease-out; }
+@media (prefers-reduced-motion: reduce) { .pieza-top.con-trama > .dib-trama { transition: none; } }
 
 /* Canto de las bandas: cinco filas de puntos cada vez más pequeños, del color de la banda.
    Va como último hijo de la banda y cuelga de su borde de abajo, así que la banda tiene que hacer de marco

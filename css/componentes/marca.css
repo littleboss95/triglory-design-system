@@ -19,6 +19,18 @@
 /* En los móviles más estrechos tiene que caber al lado del botón */
 @media (max-width: 460px) { .cab .marca-tg { height: 28px; } }
 .marca-tg svg { display: block; overflow: visible; }
+/* Logo ya dibujado en el HTML (data-fijo, lo hace la versión publicada): trae un SVG por altura (.tg-<alto>,
+   las de arriba) y se ve el que toca. El menú lleva 42, 36 y 28; el pie, 60 y 45 */
+.marca-tg[data-fijo] > svg { display: none; }
+.marca-tg[data-fijo] > .tg-60, .marca-tg[data-fijo] > .tg-42 { display: block; }
+@media (max-width: 560px) {
+  .marca-tg[data-fijo] > .tg-60, .marca-tg[data-fijo] > .tg-42 { display: none; }
+  .marca-tg[data-fijo] > .tg-45, .marca-tg[data-fijo] > .tg-36 { display: block; }
+}
+@media (max-width: 460px) {
+  .marca-tg[data-fijo] > .tg-36 { display: none; }
+  .marca-tg[data-fijo] > .tg-28 { display: block; }
+}
 .tg-c { fill: var(--logo-color); }
 .tg-t { fill: currentColor; }
 /* El nombre del SVG ya viene escrito en su caja (data-logo-caja): no hereda las minúsculas de .marca */

@@ -4,16 +4,19 @@
      o "canto" (los bordes del recuadro que lo contiene, deshechos en puntos).
    - data-fuente: de dónde sale el tono. Un mapa de tramas/datos.js o una función de las de abajo.
    Además admite data-filas (líneas) y data-paso (puntos).
-   El color es el `color` CSS del lienzo. Se repinta al cambiar el tamaño o la versión de color. */
+   El color es el `color` CSS del lienzo. Se repinta al cambiar el tamaño o la versión de color.
+   Con data-ahora en su <script> (puesto justo después de los lienzos) pinta en el acto los que ya están en la
+   página, sin esperar al final: así la placa del hero sale con su trama desde el primer pintado. El guion de
+   siempre, al final, se encarga del resto y deja en paz los que ya vigila otro. */
 (function () {
   "use strict";
   var doc = document, root = doc.documentElement;
-  var datos = window.TrigloryTramas || {}, mapas = {};
+  var mapas = {}, ahora = doc.currentScript && doc.currentScript.hasAttribute("data-ahora");
 
   /* Mapa de grises (base64, 1 byte por punto) con lectura bilineal: u, v de 0 a 1 */
   function mapa(k) {
     if (mapas[k]) return mapas[k];
-    var d = datos[k];
+    var d = (window.TrigloryTramas || {})[k];
     if (!d) return null;
     var bin = atob(d.d), v = new Uint8Array(bin.length);
     for (var i = 0; i < bin.length; i++) v[i] = bin.charCodeAt(i);
@@ -149,8 +152,9 @@
   }
 
   function arranca() {
-    var lienzos = Array.prototype.slice.call(doc.querySelectorAll("canvas.trama[data-trama]"));
+    var lienzos = Array.prototype.slice.call(doc.querySelectorAll("canvas.trama[data-trama]:not([data-vigilada])"));
     if (!lienzos.length) return;
+    lienzos.forEach(function (c) { c.setAttribute("data-vigilada", ""); });
     var pendiente = 0;
     var todos = function () { pendiente = 0; lienzos.forEach(pinta); };
     var pide = function () { if (!pendiente) pendiente = requestAnimationFrame(todos); };
@@ -159,5 +163,5 @@
     new MutationObserver(pide).observe(root, { attributes: true, attributeFilter: ["data-accent", "data-theme"] });
     todos();
   }
-  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", arranca); else arranca();
+  if (doc.readyState === "loading" && !ahora) doc.addEventListener("DOMContentLoaded", arranca); else arranca();
 })();

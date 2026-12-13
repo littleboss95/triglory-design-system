@@ -10,11 +10,14 @@
   /* Pegatinas: tres colores planos y un crema, con la tinta que cada uno admite */
   --peg-rojo: #ee4023; --peg-azul: #3d7df0; --peg-verde: #17913f; --peg-crema: #f3e9c9; --peg-noche: #101312; --peg-azul-tinta: #2456d6;
   color-scheme: dark;
-  width: min(1120px, calc(100vw - 1.5rem)); max-height: calc(100dvh - 1.5rem);
+  /* max-width: none, porque el navegador pone a las ventanas un tope propio (el ancho menos 2em) que en un móvil
+     estrecho se come 40 px */
+  width: min(1120px, calc(100vw - 1.5rem)); max-width: none; max-height: calc(100dvh - 1.5rem);
   padding: 0; overflow: hidden;
   border: 2px solid var(--ink); background: var(--bg); color: var(--ink);
 }
-.taller[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+/* Una columna del ancho de la ventana: sin ella, lo que no encoge dentro la ensancha y se sale por la derecha */
+.taller[open] { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; }
 .taller::backdrop { background: rgb(16 19 18 / 0.78); }
 .taller-cab { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; padding: 1rem clamp(1rem, 3vw, 1.5rem); border-bottom: 1px solid var(--line); }
 .taller-cab h2 { font-size: var(--t-lg); }
@@ -33,7 +36,7 @@
 .taller-panel { display: grid; gap: 1rem; align-content: start; min-width: 0; }
 .taller-pasos { display: flex; gap: 0.4rem; padding-bottom: 0.9rem; border-bottom: 2px solid var(--ink); }
 .taller-pasos button {
-  flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 0.4rem 0.6rem;
+  flex: 1 1 0; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 0.4rem 0.6rem;
   border: 1.5px solid var(--ink); background: transparent; color: var(--ink);
   font: inherit; font-size: var(--t-sm); font-weight: 700; cursor: pointer;
 }

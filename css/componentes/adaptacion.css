@@ -58,6 +58,19 @@
 }
 @media (max-width: 460px) {
   .nav .nav-cat { display: none; }
+  /* Personalizador en un móvil estrecho: menos margen alrededor y pestañas más justas, que quepan las tres */
+  .taller { width: calc(100vw - 1rem); max-height: calc(100dvh - 1rem); }
+  .taller-pasos { gap: 0.3rem; }
+  .taller-pasos button { gap: 0.3rem; padding-inline: 0.3rem; }
+  .taller-cab { gap: 0.75rem; }
+  .taller-cab h2 { min-width: 0; font-size: var(--t-md); overflow-wrap: anywhere; }
+  .taller-cab .btn { flex: 0 0 auto; padding-inline: 0.9rem; }
+  /* Puestos de la supermedalla: el disco encima del texto, para que quepan los tres en fila */
+  .puesto { flex-direction: column; justify-content: center; gap: 0.35rem; padding: 0.55rem 0.3rem; text-align: center; }
+  /* Pegatinas de los tipos: menos relleno y letra algo menor, que las palabras largas («recorrido») no se partan */
+  .pegatina, .pegatina:nth-child(4n + 1) { padding-inline: 0.8rem; }
+  .pegatina:nth-child(4n + 2) { padding-right: 0.8rem; }
+  .pegatina b { font-size: var(--t-sm); }
   .marca { font-size: var(--t-base); }
   .nav .btn { padding-inline: 0.7rem; white-space: nowrap; }
 }

@@ -1,6 +1,11 @@
 /* Triglory · tokens
-   Dos paletas de base y cinco acentos intercambiables. La versión se elige con
-   data-theme ("claro" | "oscuro") y data-accent ("lima" | "azul" | "violeta" | "pervinca" | "pera") en <html>.
+   Los colores de la marca (decididos el 13-12-2026):
+   - Principal, negro (#101312): la tinta sobre blanco, la placa y la banda de contraste.
+   - Secundario, pervinca (#8fa8ff): el color del evento (--accent), donde el visitante actúa.
+   - Terciario, lima (#d1ff00): solo detalles concretos (--tertiary). Fijo en todas las versiones.
+
+   La versión se elige con data-theme ("claro" | "oscuro") y data-accent ("pervinca" | "lima" | "azul" |
+   "violeta" | "pera") en <html>. De serie, claro con pervinca; los demás quedan para comparar.
    Los tonos que acompañan a cada acento (texto, filete, brillo) conservan su matiz: solo cambia la luz,
    lo justo para llegar al contraste.
 
@@ -12,10 +17,10 @@
      de trofeo y de los programas de torneo) y Libre Franklin para todo lo demás. */
   --f-display: "Besley", Rockwell, Georgia, serif;
   --f-body: "Libre Franklin", "Franklin Gothic Medium", "Helvetica Neue", sans-serif;
-  /* La letra de marca: una geométrica algo estrecha, en cursiva. Escribe el nombre, siempre en minúsculas,
-     y destaca las palabras clave del texto (.destaca). A prueba: ver docs/principios.md */
-  --f-marca: "Sofia Sans Semi Condensed", "Libre Franklin", "Helvetica Neue", sans-serif;
-  --marca-peso: 700;
+  /* La letra de marca: Jost, una geométrica, en cursiva 600. Escribe el nombre, siempre en minúsculas,
+     y destaca alguna palabra clave del texto (.destaca). Poca, como la lima: ver docs/principios.md */
+  --f-marca: "Jost", Futura, "Century Gothic", "Libre Franklin", sans-serif;
+  --marca-peso: 600;
 
   --t-xs: 0.8125rem;   /* 13 */
   --t-sm: 0.9375rem;   /* 15 */
@@ -62,15 +67,26 @@
   /* La noche del dibujo de la medalla nocturna: oscura en las cuatro versiones */
   --fig-night: #101312;
 
-  /* Acento lima (por defecto) */
-  --accent: #d1ff00;
+  /* Color secundario, el del evento: pervinca (#8fa8ff, de serie). Claro, como la lima: lleva tinta encima y
+     sirve tal cual de texto en la oscura. Sobre blanco no se lee (2,3:1): el texto usa #4f64b4, la misma
+     pervinca con menos luz */
+  --accent: #8fa8ff;
   --on-accent: #101312;
-  --accent-ink: #465600;   /* el acento cuando hace de texto sobre el fondo */
-  --glow: #d1ff00;         /* detalles que brillan a oscuras */
-  --band-accent-ink: #d1ff00;  /* el acento como texto dentro de la banda de contraste */
+  --accent-ink: #4f64b4;   /* el acento cuando hace de texto sobre el fondo */
+  --glow: #8fa8ff;         /* detalles que brillan a oscuras */
+  --band-accent-ink: #8fa8ff;  /* el acento como texto dentro de la banda de contraste */
   /* Banda del acento («Cómo trabajamos»): texto secundario y filetes sobre el acento */
-  --accent-muted: #3a4410;
-  --accent-line: #93b300;
+  --accent-muted: #2a3885;
+  --accent-line: #748ce0;
+
+  /* Color terciario: lima. Solo para detalles concretos, sin abusar: la cinta de la medalla en la web y el
+     segundo color de la portada del folleto. No cambia con la versión */
+  --tertiary: #d1ff00;
+  --on-tertiary: #101312;
+  --tertiary-ink: #465600;   /* la lima cuando hace de texto sobre blanco */
+  /* La cinta de la medalla (el dibujo de la placa y el modelo 3D de la web): lima con la raya en negro */
+  --cinta: var(--tertiary);
+  --sobre-cinta: var(--on-tertiary);
 
   color-scheme: light;
 }
@@ -97,7 +113,22 @@
   --band-sunk: #272b29;
   --band-line: #353b38;
 
+  /* Los colores como texto, con más luz sobre negro. Cada acento lo vuelve a fijar abajo */
+  --accent-ink: #8fa8ff;
+  --tertiary-ink: #d1ff00;
+
   color-scheme: dark;
+}
+
+/* Acento lima */
+:root[data-accent="lima"] {
+  --accent: #d1ff00;
+  --on-accent: #101312;
+  --accent-ink: #465600;
+  --glow: #d1ff00;
+  --band-accent-ink: #d1ff00;
+  --accent-muted: #3a4410;
+  --accent-line: #93b300;
 }
 
 /* Acento azul */
@@ -123,8 +154,7 @@
   --accent-line: #734eff;
 }
 
-/* Acento pervinca (#8fa8ff): claro, como la lima. Lleva tinta encima y sirve tal cual de texto en la
-   oscura. Sobre blanco no se lee (2,3:1): el texto usa #4f64b4, la misma pervinca con menos luz. */
+/* Acento pervinca: el de serie (arriba), por si se pide con data-accent="pervinca" */
 :root[data-accent="pervinca"] {
   --accent: #8fa8ff;
   --on-accent: #101312;

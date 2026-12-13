@@ -21,6 +21,8 @@
 .marca-tg svg { display: block; overflow: visible; }
 .tg-c { fill: var(--logo-color); }
 .tg-t { fill: currentColor; }
+/* El nombre del SVG ya viene escrito en su caja (data-logo-caja): no hereda las minúsculas de .marca */
+.marca-tg text { text-transform: none; }
 
 .marca.con-logo { gap: 0; }
 .marca.con-logo > .marca-tg { display: block; }

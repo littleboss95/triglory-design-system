@@ -11,7 +11,8 @@ import { dirname, join } from "node:path";
 const AQUI = dirname(fileURLToPath(import.meta.url));
 const pide = createRequire(import.meta.url);
 
-/* id en data-logo → variante de la ronda, con el nombre que sale en el selector */
+/* id en data-logo → variante de la ronda, con el nombre que sale en el selector. «paso» es el logo decidido:
+   tiene que estar siempre */
 const ELEGIDOS = [
   ["paso", "des-paso", "Paso"],
   ["desfase", "des-desfase", "Desfase"],
@@ -32,7 +33,7 @@ for (const [id, variante, nombre] of ELEGIDOS) {
 }
 
 const js = "/* Triglory · dibujos elegidos de la segunda ronda. Generado por logo/dibujos.mjs a partir de logo/ronda-2:\n" +
-  "   no editar a mano. Va después de logo/motor.js y antes de logo/logo.js. */\n" +
+  "   no editar a mano. Va siempre (trae Paso, el logo), después de logo/motor.js y antes de logo/logo.js. */\n" +
   "(function (raiz) {\n" +
   "  var D = " + JSON.stringify(dibujos) + ";\n" +
   "  if (typeof module === \"object\" && module.exports) module.exports = D;\n" +

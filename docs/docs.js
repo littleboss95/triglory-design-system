@@ -13,9 +13,11 @@
 
   /* ---------- Versión: fondo, color del evento, logo ---------- */
   var TEMAS = [["claro", "Blanco", "#ffffff"], ["oscuro", "Caucho", "#0d0f0e"]];
-  var ACENTOS = [["lima", "Lima", "#d1ff00"], ["azul", "Azul", "#0637d6"], ["violeta", "Violeta", "#612aeb"], ["pervinca", "Pervinca", "#8fa8ff"], ["pera", "Pera", "#cdd620"]];
+  var ACENTOS = [["pervinca", "Pervinca", "#8fa8ff"], ["lima", "Lima", "#d1ff00"], ["azul", "Azul", "#0637d6"], ["violeta", "Violeta", "#612aeb"], ["pera", "Pera", "#cdd620"]];
   var M = window.TrigloryMotor, L = window.TrigloryLogo;
-  var LOGOS = Object.keys(M.LOGOS).map(function (k) { return [k, M.LOGOS[k].nombre]; });
+  /* El logo decidido va primero; detrás, los demás para comparar */
+  var LOGOS = Object.keys(M.LOGOS).sort(function (a, b) { return (b === L.LOGO) - (a === L.LOGO); })
+    .map(function (k) { return [k, M.LOGOS[k].nombre]; });
   var TINTAS = [["", "Con menos luz"], ["viva", "Tal cual"]];
 
   function grupo(caja, lista, atributo, alCambiar) {
@@ -52,10 +54,12 @@
 
   /* ---------- Color: los tokens, con el valor que tienen ahora ---------- */
   var GRUPOS = [
-    ["Base", [["--bg", "Fondo de la página"], ["--surface", "Formularios y paneles"], ["--sunk", "Hundido: al pasar el ratón"],
+    ["Base: blanco y negro", [["--bg", "Fondo de la página"], ["--surface", "Formularios y paneles"], ["--sunk", "Hundido: al pasar el ratón"],
       ["--card", "Relleno de las tarjetas"], ["--ink", "Texto y filetes fuertes"], ["--muted", "Texto de apoyo"], ["--line", "Filetes finos"]]],
-    ["Color del evento", [["--accent", "Donde el visitante actúa"], ["--on-accent", "Texto sobre el color"], ["--accent-ink", "El color cuando hace de texto"],
+    ["Secundario: el color del evento", [["--accent", "Donde el visitante actúa"], ["--on-accent", "Texto sobre el color"], ["--accent-ink", "El color cuando hace de texto"],
       ["--glow", "Detalles que brillan a oscuras"], ["--accent-muted", "Texto de apoyo sobre el color"], ["--accent-line", "Filetes sobre el color"]]],
+    ["Terciario: lima", [["--tertiary", "Detalles concretos, igual en todas las versiones"], ["--on-tertiary", "Texto o raya sobre la lima"],
+      ["--tertiary-ink", "La lima cuando hace de texto"], ["--cinta", "La cinta de la medalla"], ["--sobre-cinta", "La raya de la cinta"]]],
     ["Placa", [["--plate-bg", "Fondo: oscuro en todas las versiones"], ["--plate-ink", "Texto"], ["--plate-muted", "Texto de apoyo"], ["--plate-line", "Filetes y puntos"]]],
     ["Banda de contraste", [["--band-bg", "Fondo"], ["--band-surface", "Paneles"], ["--band-sunk", "Hundido"], ["--band-ink", "Texto"],
       ["--band-muted", "Texto de apoyo"], ["--band-line", "Filetes"], ["--band-accent-ink", "El color como texto dentro de la banda"]]]
@@ -85,6 +89,7 @@
     ["--ink", "--bg", "Texto sobre la página"], ["--muted", "--bg", "Texto de apoyo"], ["--muted", "--card", "Texto de apoyo en una tarjeta"],
     ["--accent-ink", "--bg", "El color como texto"], ["--on-accent", "--accent", "Texto sobre el color"],
     ["--accent-muted", "--accent", "Texto de apoyo sobre el color"],
+    ["--tertiary-ink", "--bg", "La lima como texto"], ["--on-tertiary", "--tertiary", "Texto sobre la lima"],
     ["--plate-ink", "--plate-bg", "Texto en la placa"], ["--plate-muted", "--plate-bg", "Texto de apoyo en la placa"],
     ["--band-ink", "--band-bg", "Texto en la banda"], ["--band-muted", "--band-bg", "Texto de apoyo en la banda"],
     ["--band-accent-ink", "--band-bg", "El color como texto en la banda"]
@@ -146,6 +151,7 @@
   /* ---------- Logo: las medallas (las tres de la primera ronda y las elegidas de la segunda) ---------- */
   var cajaMedallas = $("#ds-medallas");
   var NOTAS = { aro: "Un aro del color del evento y un núcleo de tinta", canto: "Un disco del color del evento y un canto de tinta", luna: "Dos lunas: la del color y la de tinta. Es la del favicon" };
+  NOTAS[L.LOGO] = "El logo. " + (M.LOGOS[L.LOGO] ? M.LOGOS[L.LOGO].nota || "" : "");
   LOGOS.forEach(function (l) {
     var f = crea("figure"), pie = crea("figcaption", "", l[1]);
     f.innerHTML = M.medalla(l[0], { filas: 15 });

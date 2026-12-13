@@ -23,3 +23,13 @@
 .hero-dep { padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); font-size: var(--t-sm); max-width: 52ch; }
 /* Sin texto de apoyo: una raya que separa el texto de la placa cuando van uno encima de la otra */
 .hero-raya { display: none; width: 100%; height: 0; margin: 0; border: 0; border-top: 1px solid var(--line); }
+
+/* Escritorio: el texto va siempre centrado en la pantalla y baja con ella mientras dura el hero. Pegajoso con
+   el borde de arriba a media pantalla y subido medio alto propio: centrado exacto, mida lo que mida. Como al
+   principio ya cae por encima de ese punto, desde el primer momento se ve centrado. Se suelta al llegar al pie de la
+   placa; el margen negativo de abajo (menos de medio alto del texto) deja que llegue hasta unos 2 o 3 rem del pie.
+   Sin la trama de piezas debajo (.trama-hero), que la web ya no lleva */
+@media (min-width: 861px) {
+  .hero-grid { align-items: stretch; }
+  .hero-txt { position: sticky; top: 50vh; transform: translateY(-50%); align-self: start; padding-top: 0; margin: 0 0 -7rem; grid-template-rows: none; }
+}

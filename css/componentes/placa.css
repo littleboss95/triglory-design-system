@@ -16,9 +16,11 @@
 .placa :focus-visible { outline-color: var(--plate-ink); }
 .medalla { display: block; width: min(100%, 330px); height: auto; margin-inline: auto; }
 .medalla text { font-family: var(--f-display); font-weight: 800; fill: var(--on-accent); text-transform: uppercase; }
-.m-cinta-a { fill: var(--plate-ink); }
-.m-cinta-b { fill: var(--plate-muted); }
-.m-cinta-raya { fill: var(--accent); }
+/* La cinta, en el color terciario (--cinta, lima) con la raya en negro. La tira de detrás, con menos luz,
+   como la del modelo 3D */
+.m-cinta-a { fill: var(--cinta); }
+.m-cinta-b { fill: color-mix(in srgb, var(--cinta) 72%, #000); }
+.m-cinta-raya { fill: var(--sobre-cinta); }
 .m-anilla { fill: none; stroke: var(--plate-ink); stroke-width: 7; }
 .m-disco { fill: var(--accent); stroke: var(--plate-ink); stroke-width: 3; }
 .m-capas { fill: url(#capas-on); opacity: 0.5; }

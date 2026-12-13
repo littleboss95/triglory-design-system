@@ -1,23 +1,32 @@
 # Principios
 
-Lo que ya está decidido, lo que sigue a prueba y lo que no está en este repositorio. Todo sale de la web tal como estaba el 12 de diciembre de 2026.
+Lo que ya está decidido, lo que sigue a prueba y lo que no está en este repositorio. Todo sale de la web tal como estaba el 12 de diciembre de 2026. El logo, los tres colores de marca y la letra de marca se decidieron el 13 de diciembre de 2026.
 
 ## Decidido
 
+### Logo
+
+- **La medalla Paso**, de la segunda ronda (territorio de líneas desplazadas): rayas en diagonal que engordan con un escalón, el disco interior en pervinca y el canto fino en negro.
+- **El nombre al lado, en minúsculas completas y en Jost** (`triglory`).
+
 ### Color
 
+- **Tres colores de marca.** Negro de principal, pervinca de secundario y lima de terciario.
+- **Negro** (`#101312`): la tinta sobre blanco, la placa y la banda de contraste.
+- **Pervinca** (`#8fa8ff`): el color del evento (`--accent`). Sobre blanco, cuando hace de texto, baja de luz hasta `#4f64b4`.
+- **Lima** (`#d1ff00`, `--tertiary`): solo detalles concretos, como la cinta de la medalla en la web o el segundo color de la portada del folleto. No cambia con la versión y va poco.
 - **Fondo blanco.** Blanco puro (`#ffffff`), no blanco roto. La tinta es casi negra (`#101312`), como un dorsal.
-- **El color del evento aparece donde el visitante actúa.** Elegir piezas, pedir propuesta, la palabra subrayada del titular y la cinta de la medalla. El resto es tinta sobre blanco.
+- **El color del evento aparece donde el visitante actúa.** Elegir piezas, pedir propuesta y la palabra subrayada del titular. El resto es tinta sobre blanco.
 - **Cada color lleva sus acompañantes.** Texto encima (`--on-accent`), el color como texto (`--accent-ink`), texto de apoyo y filetes sobre él. Conservan el matiz y solo cambian de luz, lo justo para llegar al contraste.
 - **La placa y el personalizador van siempre en oscuro.** Así la pieza se ve igual en todas las versiones.
 - **Dos bandas rompen el blanco.** Una en el color del evento y otra de contraste. Cada una redefine la paleta, así que lo que va dentro se adapta solo.
-- **Contraste.** Las once parejas de texto y fondo que usa el sistema pasan de 4,5:1 en las diez versiones. La más justa es el texto de apoyo sobre el color del evento (4,6:1). La tabla de `docs/index.html` lo calcula en vivo.
+- **Contraste.** Las trece parejas de texto y fondo que usa el sistema pasan de 4,5:1 en las diez versiones. La más justa es el texto de apoyo sobre el color del evento (4,6:1). La tabla de `docs/index.html` lo calcula en vivo.
 
 ### Letra
 
 - **Besley** para titulares y números: una Clarendon, la letra de las placas de trofeo y de los programas de torneo.
 - **Libre Franklin** para el texto.
-- **La letra de marca** (`--f-marca`) escribe el nombre, siempre en minúsculas, y destaca una o dos palabras clave por pantalla con `.destaca`, como la palabra subrayada del titular. Es una geométrica algo estrecha en cursiva: el contrapunto de Besley, que es ancha y recta.
+- **Jost**, la letra de marca (`--f-marca`), en cursiva 600. Escribe el nombre, siempre en minúsculas, y destaca una o dos palabras clave por pantalla con `.destaca`, como la palabra subrayada del titular. En puntos muy concretos del texto, sin abusar, como la lima. Es una geométrica en cursiva: el contrapunto de Besley, que es recta y con remates.
 - Nada de grotesca ancha con monoespaciada.
 - Siete tamaños, de 13 px a un titular que crece con la pantalla hasta 70 px.
 
@@ -54,10 +63,9 @@ Lo que ya está decidido, lo que sigue a prueba y lo que no está en este reposi
 ## A prueba
 
 - **Nombre.** Triglory o Triglorix. Aquí va Triglory.
-- **Logo.** Tres dibujos de medalla (aro y núcleo, canto y media luna) y dos tonos para la medalla (con menos luz o tal cual). De serie sale el aro. Hay una segunda ronda de dibujos en `logo/ronda-2/hoja.html`: circulares y a dos tintas, en cuatro territorios (soles, líneas desplazadas, eclipses y tres). Cuatro de ella están ya en el selector: Paso, Desfase, Mitades y Tres ondas.
-- **Letra de marca.** La referencia es Meriko en cursiva seminegra, que es de pago. De serie va Sofia Sans Semi Condensed en cursiva 700, la libre que más se le parece en la forma (a y g de un solo ojo, redondas). Algo estrecha y no estrecha del todo: al lado de Besley, la estrecha queda flaca. Hay otras nueve para comparar en `logo/logo.js`.
-- **Fondo y color del evento.** Dos fondos (Blanco y Caucho) y cinco colores (lima, azul, violeta, pervinca y pera). De serie, blanco con lima.
-- **Favicon.** Ya es la media luna en pervinca.
+- **Tono de la medalla del logo.** Con menos luz (de serie) o con la pervinca tal cual.
+- **Favicon.** Sigue siendo la media luna en pervinca. Falta probar Paso a 16 px.
+- **Lo que queda para comparar.** Siguen en el código, pero ya no salen de serie: los otros seis dibujos de logo (los tres de la primera ronda y Desfase, Mitades y Tres ondas), las otras nueve letras de `logo/logo.js` (Sofia Sans Semi Condensed era la anterior), el nombre en mayúsculas o con inicial (`data-logo-caja`), la paleta oscura Caucho y los otros cuatro colores de evento (lima, azul, violeta y pera).
 
 ## Lo que no está aquí
 

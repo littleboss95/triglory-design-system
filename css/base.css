@@ -40,9 +40,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
 
-/* La letra de marca destaca las palabras clave del texto: una o dos por pantalla, no más.
+/* La letra de marca (Jost) destaca las palabras clave del texto: una o dos por pantalla, no más, como la lima.
    Va algo más grande para que su ojo iguale al de la letra que la rodea */
-.destaca, .hero h1 mark { font-family: var(--f-marca); font-style: italic; font-weight: var(--marca-peso); font-size: 1.1em; letter-spacing: -0.01em; }
+.destaca, .hero h1 mark { font-family: var(--f-marca); font-style: italic; font-weight: var(--marca-peso); font-size: 1.06em; letter-spacing: -0.015em; }
 
 /* Etiqueta de campo o de aviso */
 .lbl { font-weight: 700; font-size: var(--t-xs); letter-spacing: 0.06em; text-transform: uppercase; }

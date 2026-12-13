@@ -3,9 +3,9 @@
    tokens/tokens.css, css/base.css y los componentes que hagan falta, con adaptacion.css la última de ellos
    y css/trama.css después.
 
-   La letra no va aquí: Besley (500 a 900) y Libre Franklin (400 a 800), de Google Fonts.
+   La letra no va aquí: Besley (500 a 900), Libre Franklin (400 a 800) y Jost (cursiva 600), de Google Fonts.
    La versión de color se elige en <html>: data-theme="claro | oscuro" y
-   data-accent="lima | azul | violeta | pervinca | pera". */
+   data-accent="pervinca | lima | azul | violeta | pera". De serie, claro con pervinca. */
 
 @import url("../tokens/tokens.css");
 @import url("base.css");

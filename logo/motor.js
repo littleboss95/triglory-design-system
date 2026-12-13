@@ -1,8 +1,9 @@
 /* Triglory · motor del logo
    La medalla del logo es una trama de líneas: la silueta de cada tinta se desenfoca y ese tono es el grueso de
-   cada línea, que por eso acaba en punta. Hay tres dibujos a prueba (aro y núcleo, canto y media luna), cada uno
-   a dos tintas: `color`, la del evento, y `tinta`, la del texto.
+   cada línea, que por eso acaba en punta. Aquí están los tres dibujos de la primera ronda (aro y núcleo, canto y
+   media luna), cada uno a dos tintas: `color`, la del evento, y `tinta`, la del texto.
    A esos tres se suman los elegidos de la segunda ronda (logo/dibujos.js), que traen sus trazados ya hechos.
+   Uno de ellos, Paso, es el logo decidido.
    Unidades: el disco mide 100 de diámetro y está centrado en (0, 0).
    No toca la página: sirve igual en el navegador (window.TrigloryMotor) y en Node (require). */
 (function (raiz, fabrica) {

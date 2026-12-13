@@ -28,7 +28,7 @@
   var MATERIAL = {
     tinta: { color: "#1c201e", roughness: 0.62, metalness: 0 },
     gris: { color: "#8c948f", roughness: 0.75, metalness: 0 },
-    acento: { color: "#d1ff00", roughness: 0.42, metalness: 0.08 },
+    acento: { color: "#8fa8ff", roughness: 0.42, metalness: 0.08 },   // el color del evento: pervinca, si la página no da --accent
     claro: { color: "#eceee9", roughness: 0.6, metalness: 0 },
     sobreacento: { color: "#1c201e", roughness: 0.6, metalness: 0 },   // texto sobre el color del evento: --on-accent
     brillo: { color: "#c9e9d4", roughness: 0.55, metalness: 0, glow: true },

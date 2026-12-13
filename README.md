@@ -14,9 +14,9 @@ Los criterios y lo que sigue a prueba están en [`docs/principios.md`](docs/prin
 
 | Carpeta | Contenido |
 | --- | --- |
-| `tokens/` | `tokens.css`: las tres letras, medidas, radios, dos fondos y cinco colores de evento. `materiales.js`: filamentos y metales de las piezas. |
+| `tokens/` | `tokens.css`: las tres letras, medidas, radios, los colores de marca (negro, pervinca y lima), dos fondos y cinco colores de evento. `materiales.js`: filamentos y metales de las piezas. |
 | `css/` | `triglory.css` lo trae todo. `base.css`, un archivo por componente en `componentes/` y `trama.css`. |
-| `logo/` | `motor.js` dibuja la medalla en trama de líneas, `logo.js` la pone con el nombre en la página y `favicon.mjs` saca el favicon. `ronda-2/` es la segunda ronda de dibujos, a prueba: abre `logo/ronda-2/hoja.html`. `dibujos.js` trae los cuatro de esa ronda que están en el selector. |
+| `logo/` | `motor.js` dibuja la medalla en trama de líneas, `logo.js` la pone con el nombre en la página y `favicon.mjs` saca el favicon. `dibujos.js` trae los cuatro elegidos de la segunda ronda, entre ellos Paso, el logo. `ronda-2/` es esa ronda entera: abre `logo/ronda-2/hoja.html`. |
 | `titular/` | `titular.js`: la palabra del titular que cambia sola y se queda en la última. |
 | `tramas/` | `trama.js` pinta las tramas de líneas y de puntos en lienzos. `datos.js` son los mapas de tono de las figuras. |
 | `iconos/` | `iconos.svg`: los 28 dibujos a línea. `iconos.js` los mete en la página. |
@@ -25,9 +25,9 @@ Los criterios y lo que sigue a prueba están en [`docs/principios.md`](docs/prin
 ## Usarlo en una página
 
 ```html
-<html lang="es" data-theme="claro" data-accent="lima">
+<html lang="es" data-theme="claro" data-accent="pervinca">
 <head>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@500..900&family=Libre+Franklin:wght@400..800&family=Sofia+Sans+Semi+Condensed:ital,wght@1,700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@500..900&family=Libre+Franklin:wght@400..800&family=Jost:ital,wght@1,600&display=swap">
   <link rel="stylesheet" href="css/triglory.css">
 </head>
 <body>
@@ -42,18 +42,28 @@ Los criterios y lo que sigue a prueba están en [`docs/principios.md`](docs/prin
 </body>
 ```
 
-- `data-theme`: `claro` o `oscuro`.
-- `data-accent`: `lima`, `azul`, `violeta`, `pervinca` o `pera`.
-- `data-logo`: `aro`, `canto` o `luna`. Con `logo/dibujos.js` cargado, también `paso`, `desfase`, `mitades` y `ondas`.
-- `data-logo-letra`: la letra del nombre, una de las de `logo/logo.js`. De serie, la de marca.
+Lo de serie es lo decidido: fondo blanco, pervinca, logo Paso y el nombre en Jost. Los atributos sirven para comparar con lo demás:
 
-El nombre va siempre en minúsculas y con la letra de marca (`--f-marca`). La misma letra destaca una o dos palabras clave por pantalla con la clase `destaca`:
+- `data-theme`: `claro` (de serie) u `oscuro`.
+- `data-accent`: `pervinca` (de serie), `lima`, `azul`, `violeta` o `pera`.
+- `data-logo`: `paso` (de serie), `desfase`, `mitades` y `ondas`, de `logo/dibujos.js`, o `aro`, `canto` y `luna`, de la primera ronda.
+- `data-logo-letra`: la letra del nombre, una de las de `logo/logo.js`. De serie, Jost.
+
+No hay nada que compilar. Los guiones son clásicos (sin módulos) para que la página funcione abierta desde el disco.
+
+## Color
+
+- **Principal, negro** (`#101312`): el texto sobre blanco, la placa y la banda de contraste.
+- **Secundario, pervinca** (`#8fa8ff`, `--accent`): el color del evento, donde el visitante actúa.
+- **Terciario, lima** (`#d1ff00`, `--tertiary`): solo detalles concretos, como la cinta de la medalla en la web (`--cinta`) o el segundo color de la portada del folleto. No cambia con la versión y va poco.
+
+## El nombre y Jost
+
+El nombre va siempre en minúsculas completas y en Jost cursiva 600, la letra de marca (`--f-marca`). La misma letra destaca una o dos palabras clave por pantalla con la clase `destaca`, sin abusar, como la lima:
 
 ```html
 <p>Medallas hechas <span class="destaca">capa a capa</span>.</p>
 ```
-
-No hay nada que compilar. Los guiones son clásicos (sin módulos) para que la página funcione abierta desde el disco.
 
 ## Guiones
 

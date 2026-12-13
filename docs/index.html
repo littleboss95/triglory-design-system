@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-theme="claro" data-accent="lima" data-logo="aro">
+<html lang="es" data-theme="claro" data-accent="pervinca" data-logo="paso">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,8 +10,9 @@
 <link rel="alternate icon" type="image/png" href="../logo/favicon.png">
 <script>
 /* La versión se puede pedir en la dirección, antes de pintar:
-   ?v=<fondo>-<color>   claro | oscuro  y  lima | azul | violeta | pervinca | pera   (por ejemplo ?v=oscuro-pervinca)
-   ?logo=aro | canto | luna | paso | desfase | mitades | ondas    ?letra=<una de las de logo/logo.js>    ?tinta=viva */
+   ?v=<fondo>-<color>   claro | oscuro  y  pervinca | lima | azul | violeta | pera   (por ejemplo ?v=oscuro-pervinca)
+   ?logo=paso | aro | canto | luna | desfase | mitades | ondas    ?letra=<una de las de logo/logo.js>    ?tinta=viva
+   De serie: claro con pervinca, logo Paso y letra Jost (lo decidido) */
 (function () {
   var p = new URLSearchParams(location.search), r = document.documentElement;
   var v = String(p.get("v") || "").split("-");
@@ -24,7 +25,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@500..900&family=Libre+Franklin:wght@400..800&family=Sofia+Sans+Semi+Condensed:ital,wght@1,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@500..900&family=Libre+Franklin:wght@400..800&family=Jost:ital,wght@1,600&display=swap">
 <link rel="stylesheet" href="../css/triglory.css">
 <link rel="stylesheet" href="docs.css">
 </head>
@@ -58,7 +59,6 @@
           <a class="btn btn-llano" href="#version">Cambiar de versión</a>
         </div>
         <p class="hero-dep">Esta página está hecha con el propio sistema. Lo que se ve aquí es lo que hay en la carpeta <code>css</code>.</p>
-        <canvas class="trama trama-figura trama-hero" data-trama="lineas" data-fuente="piezas" aria-hidden="true"></canvas>
       </div>
 
       <div class="placa" data-producto="medalla">
@@ -119,7 +119,7 @@
         <div><p class="lbl">Fondo</p><div class="taller-destinos" id="ds-temas" role="group" aria-label="Fondo"></div></div>
         <div><p class="lbl">Color del evento</p><div class="taller-destinos" id="ds-acentos" role="group" aria-label="Color del evento"></div></div>
       </div>
-      <p class="nota ds-aire">Se elige en <code>&lt;html data-theme data-accent&gt;</code>. El fondo y el color definitivos están por decidir.</p>
+      <p class="nota ds-aire">Se elige en <code>&lt;html data-theme data-accent&gt;</code>. Lo decidido es blanco con pervinca, que es lo de serie. Lo demás queda para comparar.</p>
     </div>
   </section>
 
@@ -128,7 +128,16 @@
     <div class="wrap">
       <div class="sec-cab">
         <h2>Color</h2>
-        <p class="intro">Los valores son los de la versión elegida arriba.</p>
+        <p class="intro">Negro de principal, pervinca de secundario y lima de terciario.</p>
+      </div>
+      <div class="ds-grupo ds-grupo-primero">
+        <h3>Colores de marca</h3>
+        <div class="ds-muestras ds-paleta">
+          <div class="ds-muestra"><i style="--c:#101312"></i><span><b>Principal: negro</b><small>#101312</small><small>Texto sobre blanco, la placa y la banda de contraste</small></span></div>
+          <div class="ds-muestra"><i style="--c:#8fa8ff"></i><span><b>Secundario: pervinca</b><small>#8fa8ff · <code>--accent</code></small><small>El color del evento: donde el visitante actúa</small></span></div>
+          <div class="ds-muestra"><i style="--c:#d1ff00"></i><span><b>Terciario: lima</b><small>#d1ff00 · <code>--tertiary</code></small><small>Solo detalles concretos: la cinta de la medalla y el segundo color de la portada del folleto</small></span></div>
+        </div>
+        <p class="nota ds-aire">La lima no cambia con la versión y va poco, como Jost. Los valores de abajo son los de la versión elegida arriba.</p>
       </div>
       <div id="ds-colores"></div>
       <div class="ds-grupo">
@@ -166,7 +175,7 @@
           <p class="ds-marca-titular">Que tu evento sea <span class="destaca">memorable</span>.</p>
           <p class="ds-marca-texto">Medallas y trofeos hechos <span class="destaca">capa a capa</span> con el nombre de tu evento.</p>
         </div>
-        <p class="nota ds-aire">Sofia Sans Semi Condensed en cursiva 700 (<code>--f-marca</code>). Escribe el nombre, siempre en minúsculas, y con la clase <code>.destaca</code> marca una o dos palabras clave por pantalla.</p>
+        <p class="nota ds-aire">Jost en cursiva 600 (<code>--f-marca</code>). Escribe el nombre, siempre en minúsculas, y con la clase <code>.destaca</code> marca una o dos palabras clave por pantalla. En puntos muy concretos del texto, sin abusar, como la lima.</p>
       </div>
       <div class="ds-grupo">
         <h3>Usos</h3>
@@ -193,7 +202,7 @@
     <div class="wrap">
       <div class="sec-cab">
         <h2>Logo</h2>
-        <p class="intro">Una medalla en trama de líneas y el nombre al lado, en minúsculas. Hay siete dibujos a prueba: los tres primeros y cuatro elegidos de la <a href="../logo/ronda-2/hoja.html">segunda ronda</a>.</p>
+        <p class="intro">La medalla Paso en trama de líneas y el nombre al lado, en minúsculas y en Jost. Los otros seis dibujos, de la primera y de la <a href="../logo/ronda-2/hoja.html">segunda ronda</a>, quedan para comparar.</p>
       </div>
       <div class="ds-medallas" id="ds-medallas"></div>
       <div class="ds-controles ds-aire">

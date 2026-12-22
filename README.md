@@ -15,10 +15,10 @@ Los criterios y lo que sigue a prueba están en [`docs/principios.md`](docs/prin
 | Carpeta | Contenido |
 | --- | --- |
 | `tokens/` | `tokens.css`: las tres letras, medidas, radios, los colores de marca (negro, pervinca y lima), dos fondos y cinco colores de evento. `materiales.js`: filamentos y metales de las piezas. |
-| `css/` | `triglory.css` lo trae todo. `base.css`, un archivo por componente en `componentes/` y `trama.css`. |
+| `css/` | `triglory.css` lo trae todo. `base.css`, un archivo por componente en `componentes/`, `trama.css` y `bruma.css`. |
 | `logo/` | `motor.js` dibuja la medalla en trama de líneas, `logo.js` la pone con el nombre en la página y `favicon.mjs` saca el favicon. `dibujos.js` trae los cuatro elegidos de la segunda ronda, entre ellos Paso, el logo. `ronda-2/` es esa ronda entera: abre `logo/ronda-2/hoja.html`. |
 | `titular/` | `titular.js`: la palabra del titular que cambia sola y se queda en la última. |
-| `tramas/` | `trama.js` pinta las tramas de líneas y de puntos en lienzos. `datos.js` son los mapas de tono de las figuras. |
+| `tramas/` | `trama.js` pinta las tramas de líneas y de puntos en lienzos. `datos.js` son los mapas de tono de las figuras. `bruma.js` mueve la entrada en Bruma. |
 | `iconos/` | `iconos.svg`: los 28 dibujos a línea. `iconos.js` los mete en la página. |
 | `docs/` | La página de referencia y los principios. |
 
@@ -50,6 +50,27 @@ Lo de serie es lo decidido: fondo blanco, pervinca, logo Paso y el nombre en Jos
 - `data-logo-letra`: la letra del nombre, una de las de `logo/logo.js`. De serie, Jost.
 
 No hay nada que compilar. Los guiones son clásicos (sin módulos) para que la página funcione abierta desde el disco.
+
+## Bruma
+
+Bruma es el color que se deshace en puntos cada vez más pequeños. Quieta es el canto de las bandas y de la placa. Con movimiento es la entrada en Bruma: el color del evento ocupa una superficie desde el punto pulsado.
+
+```html
+<div class="bloque" style="position:relative; --bruma-color:var(--accent)">
+  …
+  <div class="bruma-canto" aria-hidden="true"></div>
+</div>
+
+<script src="tramas/bruma.js"></script>
+<script>
+  boton.addEventListener("click", function (e) {
+    var elegir = !tarjeta.classList.contains("is-on");
+    TrigloryBruma[elegir ? "entra" : "sale"](tarjeta, function () { tarjeta.classList.toggle("is-on", elegir); }, { origen: e });
+  });
+</script>
+```
+
+Cuándo usarla y sus medidas, en `docs/principios.md` y en la página de referencia.
 
 ## Color
 

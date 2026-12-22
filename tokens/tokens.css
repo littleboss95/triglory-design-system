@@ -39,6 +39,10 @@
   --r-s: 6px;
   --r-m: 10px;
 
+  /* Bruma (css/bruma.css): lo que tarda el color en ocupar una superficie y en recogerse */
+  --bruma-entra: 933ms;
+  --bruma-sale: 693ms;
+
   /* Paleta clara «Blanco» (por defecto) */
   --bg: #ffffff;
   --surface: #f5f5f3;

@@ -1,7 +1,7 @@
 /* Triglory · sistema de diseño
    Una sola hoja que lo trae todo, en el orden en que tiene que ir. Para usar solo una parte, enlaza
    tokens/tokens.css, css/base.css y los componentes que hagan falta, con adaptacion.css la última de ellos
-   y css/trama.css después.
+   y css/trama.css y css/bruma.css después.
 
    La letra no va aquí: Besley (500 a 900), Libre Franklin (400 a 800) y Jost (cursiva 600), de Google Fonts.
    La versión de color se elige en <html>: data-theme="claro | oscuro" y
@@ -27,3 +27,4 @@
 @import url("componentes/pie.css");
 @import url("componentes/adaptacion.css");
 @import url("trama.css");
+@import url("bruma.css");

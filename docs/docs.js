@@ -110,6 +110,7 @@
   /* ---------- Medidas ---------- */
   var MEDIDAS = [
     ["--r-s", "Radio de lo que se pulsa o se rellena"], ["--r-m", "Radio de los recuadros"],
+    ["--bruma-entra", "Bruma: lo que tarda el color en ocupar una superficie"], ["--bruma-sale", "Bruma: lo que tarda en recogerse"],
     ["--wrap", "Ancho máximo del contenido"], ["--gutter", "Margen lateral"], ["--section", "Aire arriba y abajo de cada sección"],
     ["--measure", "Ancho máximo de un párrafo"], ["--f-display", "Titulares y números"], ["--f-body", "Texto"], ["--f-marca", "El nombre y las palabras clave"]
   ];
@@ -208,8 +209,21 @@
     var pick = e.target.closest(".pick");
     if (pick) {
       var puesta = pick.getAttribute("aria-pressed") !== "true";
-      pick.setAttribute("aria-pressed", String(puesta));
-      pick.closest(".pieza").classList.toggle("is-on", puesta);
+      var pieza = pick.closest(".pieza"), ancha = pieza.classList.contains("pieza-ancha");
+      var cambio = function () { pick.setAttribute("aria-pressed", String(puesta)); pieza.classList.toggle("is-on", puesta); };
+      /* Entrada en Bruma. En la tarjeta ancha el color solo ocupa la base, que se pinta según las clases de
+         su tarjeta: la copia cuelga de la lista y lleva las clases que tenía la tarjeta */
+      var B = window.TrigloryBruma;
+      if (!B) cambio();
+      else if (ancha) B[puesta ? "entra" : "sale"]($(".pieza-base", pieza), cambio, { origen: e, marco: pieza.parentNode, clase: "pieza pieza-ancha" + (puesta ? "" : " is-on") });
+      else B[puesta ? "entra" : "sale"](pieza, cambio, { origen: e });
+      return;
+    }
+    var sup = e.target.closest("#ds-bruma-muestra");
+    if (sup) {
+      var conColor = sup.getAttribute("aria-pressed") !== "true";
+      var pinta = function () { sup.setAttribute("aria-pressed", String(conColor)); sup.classList.toggle("is-on", conColor); };
+      if (window.TrigloryBruma) window.TrigloryBruma[conColor ? "entra" : "sale"](sup, pinta, { origen: e }); else pinta();
       return;
     }
     var presion = e.target.closest(".taller-puestos .puesto, .taller-modo button, #taller-destinos .destino, #taller-subs .destino, .paleta .tinte");

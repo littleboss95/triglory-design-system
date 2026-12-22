@@ -51,10 +51,20 @@ Lo que ya está decidido, lo que sigue a prueba y lo que no está en este reposi
 - Líneas para las figuras y para el logo. Puntos para la placa, para sus cantos y para el canto de las bandas.
 - Toman el color del CSS, así que siguen a la versión de color.
 
+### Bruma
+
+- Bruma es el color que se deshace en puntos cada vez más pequeños. Es una trama más, y la que más se reconoce: úsala con ese nombre.
+- **Canto en Bruma**, quieta: el borde de una banda o de la placa se funde con lo de al lado. Donde un bloque de color acaba contra la página.
+- **Entrada en Bruma**, con movimiento: cuando el visitante elige algo, el color del evento ocupa esa superficie desde el punto pulsado, con el frente en puntos. Al quitarlo, se recoge hacia el mismo punto. En las tarjetas del catálogo al añadirlas.
+- Una entrada por gesto, siempre como respuesta a algo que se pulsa. No en botones, que ya tienen su relleno, ni en textos, ni como adorno que se mueve solo.
+- Con el color del evento sobre el relleno de la tarjeta. El canto toma el color de su bloque.
+- La entrada tarda 0,93 s y la recogida 0,69 s (`--bruma-entra` y `--bruma-sale`). El frente mide 104 px, con puntos en una retícula de 11 px.
+- Las tres Brumas de hoy no comparten retícula: 11 px en la entrada, 14 px en el canto de las bandas y 10 px en el de la placa. Está por decidir si se igualan.
+
 ### Movimiento
 
-- Poco: el relleno de los botones, la pieza del hero, que se «imprime» capa a capa al cargar, y la palabra marcada del titular, que cambia unas pocas veces y se queda en la última.
-- Con `prefers-reduced-motion` se quitan la animación de la pieza, el relleno progresivo de los botones y el desplazamiento suave.
+- Poco: el relleno de los botones, la pieza del hero, que se «imprime» capa a capa al cargar, la palabra marcada del titular, que cambia unas pocas veces y se queda en la última, y la entrada en Bruma al elegir una pieza.
+- Con `prefers-reduced-motion` se quitan la animación de la pieza, el relleno progresivo de los botones, la entrada en Bruma (el color cambia en el acto) y el desplazamiento suave.
 
 ### Adaptación
 

@@ -41,6 +41,7 @@
       <a href="#logo">Logo</a>
       <a href="#componentes">Componentes</a>
       <a href="#tramas">Tramas</a>
+      <a href="#bruma">Bruma</a>
       <a class="btn btn-primary" href="#version">Cambiar de versión</a>
     </nav>
   </div>
@@ -372,6 +373,49 @@
     <div class="trama-borde" aria-hidden="true"></div>
   </section>
 
+  <!-- Bruma -->
+  <section class="sec" id="bruma">
+    <div class="wrap">
+      <div class="sec-cab">
+        <h2>Bruma</h2>
+        <p class="intro">El color se deshace en puntos cada vez más pequeños.</p>
+      </div>
+      <div class="ds-grupo ds-grupo-primero">
+        <h3>Entrada en Bruma</h3>
+        <p class="nota">El color del evento ocupa la superficie desde el punto pulsado y, al quitarlo, se recoge hacia él. Las tarjetas de pieza la usan al añadirlas.</p>
+        <div class="ds-bruma">
+          <button type="button" class="ds-bruma-muestra" id="ds-bruma-muestra" aria-pressed="false">
+            <b>Superficie de muestra</b>
+            <span>Pulsa en cualquier punto.</span>
+          </button>
+        </div>
+      </div>
+      <div class="ds-grupo">
+        <h3>Canto en Bruma</h3>
+        <p class="nota">El borde de un bloque de color se funde con la página. Es el canto de las bandas, como el de la banda de arriba.</p>
+        <div class="ds-bruma-bloque">
+          <p>Un bloque con su canto</p>
+          <div class="bruma-canto" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="ds-grupo">
+        <h3>Medidas</h3>
+        <div class="tabla-caja">
+          <table class="eventos">
+            <thead><tr><th scope="col"></th><th scope="col">Entrada</th><th scope="col">Canto de las bandas</th><th scope="col">Canto de la placa</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Retícula</th><td>11 px, en filas y columnas</td><td>14 px, al tresbolillo</td><td>10 px, al tresbolillo</td></tr>
+              <tr><th scope="row">Puntos</th><td>Cuatro tamaños: 1,6, 3,2, 4,9 y 6,6 px de radio</td><td>Cinco filas: 6,9, 5,2, 3,7, 2,3 y 1,1 px de radio</td><td>El radio baja en línea recta hasta desaparecer</td></tr>
+              <tr><th scope="row">Ancho del fundido</th><td>104 px</td><td>56 px</td><td>76 px: 30 por dentro y 46 por fuera</td></tr>
+              <tr><th scope="row">Tiempo</th><td>0,93 s al entrar y 0,69 s al recogerse</td><td>Quieto</td><td>Quieto</td></tr>
+              <tr><th scope="row">Clases</th><td><code>TrigloryBruma</code>, de <code>tramas/bruma.js</code></td><td><code>.trama-borde</code> o <code>.bruma-canto</code></td><td><code>.trama-canto</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Tabla -->
   <section class="sec" id="tabla">
     <div class="wrap">
@@ -630,6 +674,7 @@
 <script src="../tokens/materiales.js"></script>
 <script src="../tramas/datos.js"></script>
 <script src="../tramas/trama.js"></script>
+<script src="../tramas/bruma.js"></script>
 <script src="../logo/motor.js"></script>
 <script src="../logo/dibujos.js"></script>
 <script src="../logo/logo.js"></script>

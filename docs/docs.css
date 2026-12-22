@@ -72,3 +72,13 @@ code { font-family: inherit; font-size: 0.94em; font-weight: 600; padding: 0.05e
 .ds-marca-titular { font-family: var(--f-display); font-weight: 800; font-size: var(--t-xl); line-height: 1.1; letter-spacing: -0.02em; }
 .ds-marca-titular .destaca { color: var(--accent-ink); }
 .ds-marca-texto { font-size: var(--t-md); max-width: 44ch; }
+
+/* Bruma: una superficie que se tiñe al pulsarla y un bloque con su canto */
+.ds-bruma { margin-top: 1.1rem; max-width: 26rem; }
+.ds-bruma-muestra {
+  display: grid; align-content: end; gap: 0.3rem; width: 100%; min-height: 13rem; padding: 1.25rem; text-align: left;
+  font: inherit; font-size: var(--t-sm); color: var(--ink); background: var(--card); border: 1px solid transparent; border-radius: var(--r-m); cursor: pointer;
+}
+.ds-bruma-muestra b { font-family: var(--f-display); font-size: var(--t-md); line-height: 1.2; }
+.ds-bruma-muestra.is-on { background: var(--accent); color: var(--on-accent); border-color: var(--ink); }
+.ds-bruma-bloque { position: relative; max-width: 26rem; margin: 1.1rem 0 56px; padding: 1.5rem 1.25rem; background: var(--accent); color: var(--on-accent); --bruma-color: var(--accent); }

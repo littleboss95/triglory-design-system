@@ -6,6 +6,7 @@
    - .trama-canto: los cuatro bordes de la placa se funden con la página en una trama de puntos.
    - .trama-modelo, .dep-trama y .dib-trama: modelos 3D girando en trama de 1 bit (los pinta la web).
    - .trama-borde: el canto de las bandas de color se deshace en puntos, solo con CSS.
+   Los cantos en puntos (.trama-canto y .trama-borde) son la forma quieta de Bruma: ver css/bruma.css.
    Todas toman el color del CSS (`color`), así que siguen a la versión de color. Va después de los componentes */
 
 .trama { display: block; pointer-events: none; }
@@ -79,11 +80,13 @@
 .pieza-top.con-trama > .dib-trama { opacity: 1; transition: opacity 0.5s ease-out; }
 @media (prefers-reduced-motion: reduce) { .pieza-top.con-trama > .dib-trama { transition: none; } }
 
-/* Canto de las bandas: cinco filas de puntos cada vez más pequeños, del color de la banda.
+/* Canto de las bandas, o canto en Bruma: cinco filas de puntos cada vez más pequeños, del color de la banda.
    Va como último hijo de la banda y cuelga de su borde de abajo, así que la banda tiene que hacer de marco
-   (en la web solo lo hacía .con-trama, y sin ella el canto se iba al pie de la ventana) */
+   (en la web solo lo hacía .con-trama, y sin ella el canto se iba al pie de la ventana).
+   Fuera de las bandas se llama .bruma-canto: el padre hace de marco (position: relative) y le da el color del
+   bloque que se deshace con --bruma-color. Sin él vale --bg, que dentro de una banda ya es el de la banda */
 .sec-banda, .sec-acento { position: relative; }
-.trama-borde {
+.trama-borde, .bruma-canto {
   position: absolute; left: 0; right: 0; top: 100%; height: 56px; pointer-events: none;
   --c: var(--bg);
   background:
@@ -93,6 +96,7 @@
     radial-gradient(circle, var(--c) 2.3px, transparent 2.8px) 7px 29px / 14px 14px repeat-x,
     radial-gradient(circle, var(--c) 1.1px, transparent 1.6px) 0 41px / 14px 14px repeat-x;
 }
+.bruma-canto { --c: var(--bruma-color, var(--bg)); }
 /* En el móvil el margen de las secciones mide lo mismo que el canto de puntos, y el titular de la sección
    siguiente quedaba pegado a él: baja lo que ocupan los puntos (44 px) */
 @media (max-width: 620px) {
